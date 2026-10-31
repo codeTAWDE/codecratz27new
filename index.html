@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>CODECRATZ '27 — Fr. Agnel Polytechnic, Vashi | 24-Hour State-Level Hackathon</title>
+  <meta name="description" content="Official website for CODECRATZ '27, a 24-hour state-level coding hackathon organized for polytechnic and diploma students across Maharashtra by Fr. Agnel Polytechnic, Vashi. Total cash prize pool ₹40,000." />
+  <meta name="author" content="APV Student Council, Fr. Agnel Polytechnic, Vashi" />
+
+  <!-- Open Graph Meta -->
+  <meta property="og:title" content="CODECRATZ '27 — Fr. Agnel Polytechnic, Vashi" />
+  <meta property="og:description" content="Create · Code · Conquer. 24-Hour State-Level Hackathon with ₹40,000 Cash Prize Pool." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://apvcouncil.in/codecratz/4.png" />
+  <meta property="og:url" content="https://apvcouncil.in/codecratz/" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://apvcouncil.in/codecratz/2.png" />
+
+  <!-- Google Fonts: Outfit (Futuristic Headings), Plus Jakarta Sans (Body), JetBrains Mono (Tech Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       00. MATRIX CYBER PRELOADER (C'O'DECRATZ'27 Futuristic Initialization)
+       1. Circular Event Logo with Quantum Scanner Ring
+       2. Event Title: C'O'DECRATZ'27 (Digital decoding effect)
+       3. College Name: Agnel Polytechnic ~ Vashi (Scanning line effect)
+       4. Horizontal Progress Bar (Gradient fill with luminous pulse)
+       5. Tagline: Create.Code.Conquer (Typewriter decode)
+       ========================================================================== -->
+  <div id="preloader" class="preloader" aria-label="Loading C'O'DECRATZ'27">
+    <!-- Matrix Code Rain Canvas -->
+    <canvas id="loader-matrix-canvas" class="loader-matrix-canvas" aria-hidden="true"></canvas>
+    
+    <!-- Central Vignette & Focus Backdrop -->
+    <div class="loader-vignette" aria-hidden="true"></div>
+
+    <div class="loader-content">
+      <!-- 1. Circular Event Logo -->
+      <div class="loader-logo-wrap" id="loader-logo-wrap">
+        <div class="loader-scanner-ring" aria-hidden="true"></div>
+        <div class="loader-logo-core">
+          <img src="https://apvcouncil.in/codecratz/2.png" alt="CODECRATZ Logo" class="loader-logo-img" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/shapes/svg?seed=CodeCratz&backgroundColor=0E1118';" />
+        </div>
+      </div>
+
+      <!-- 2. Main Event Title: C'O'DECRATZ'27 (Decodes dynamically) -->
+      <div class="loader-title-wrap">
+        <h1 class="loader-title" id="loader-event-title">CODECRATZ'27</h1>
+      </div>
+
+      <!-- 3. College Name: Agnel Polytechnic ~ Vashi (Scanning sweep) -->
+      <div class="loader-subtitle-wrap" id="loader-subtitle-wrap">
+        <div class="loader-subtitle" id="loader-college-name">Agnel Polytechnic ~ Vashi</div>
+        <div class="loader-scan-line" id="loader-scan-line" aria-hidden="true"></div>
+      </div>
+
+      <!-- 4. Horizontal Loading Progress Bar -->
+      <div class="loader-bar-track">
+        <div id="loader-bar-fill" class="loader-bar-fill">
+          <div class="loader-bar-glow-head" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- 5. Tagline: Create.Code.Conquer -->
+      <div class="loader-tagline-wrap" id="loader-tagline-wrap">
+        <span class="loader-tagline" id="loader-tagline">Create.Code.Conquer</span>
+        <span class="loader-cursor" id="loader-cursor" aria-hidden="true">_</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best-in-Class Cyber Ambient Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="site-wrap">
+
+    <!-- ==========================================================================
+         NAVIGATION BAR (Permanent Sticky, 100px height, 3 Logos, Title, Nav Links)
+         ========================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <div class="header-inner">
+
+          <!-- Left: 3 Logos + Brand Title -->
+          <div class="brand-cluster">
+            <div class="brand-logos-row">
+              <div class="nav-logo-slot" title="Fr. Agnel Polytechnic Logo">
+                <img src="https://apvcouncil.in/codecratz/3.png" alt="Fr. Agnel Polytechnic" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/identicon/svg?seed=AgnelVashi&backgroundColor=0E1118';" />
+              </div>
+              <div class="nav-logo-slot" title="APV Student Council Logo">
+                <img src="https://apvcouncil.in/codecratz/2.png" alt="APV Student Council" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/shapes/svg?seed=CodeCratz&backgroundColor=0E1118';" />
+              </div>
+              <div class="nav-logo-slot" title="Ccube Media Logo">
+                <img src="https://apvcouncil.in/codecratz/CcubeMedia.webp" alt="Ccube Media" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Ccube&backgroundColor=0E1118';" />
+              </div>
+            </div>
+
+            <a href="#home" class="brand-text-block" aria-label="CODECRATZ '27 Home">
+              <span class="brand-title">
+                C<span class="cyber-o-wrap" aria-label="O">
+                  <svg class="cyber-o-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="ring-outer" cx="50" cy="50" r="44" stroke="#00F0FF" stroke-width="6" stroke-dasharray="14 6 28 6 14 6" />
+                    <circle class="ring-inner" cx="50" cy="50" r="30" stroke="#BF00FF" stroke-width="3" stroke-dasharray="8 6" opacity="0.8" />
+                    <circle cx="50" cy="50" r="14" fill="#00F0FF" opacity="0.25" />
+                    <circle cx="50" cy="50" r="6" fill="#FFFFFF" />
+                  </svg>
+                </span>DECRATZ <span class="brand-edition">'27</span>
+              </span>
+              <span class="brand-sub">Fr. Agnel Polytechnic, Vashi</span>
+            </a>
+          </div>
+
+          <!-- Navigation Links with Glowing Cyan Active Bar -->
+          <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+            <ul class="nav-list">
+              <li><a href="#home" class="nav-link active">Home</a></li>
+              <li><a href="#about" class="nav-link">About</a></li>
+              <li><a href="#timeline" class="nav-link">Timeline</a></li>
+              <li><a href="#problems" class="nav-link">Problems</a></li>
+              <li><a href="#rules" class="nav-link">Rules</a></li>
+              <li><a href="#location" class="nav-link">Location</a></li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ==========================================================================
+           01. HERO VIEWPORT (Instruction 1 & 2: Alignment Fixed, Marquee Stretches Edge-to-Edge,
+               Left Card: ONLY ₹40,000 Prize Pool, Right Card: ONLY Attractive Timer)
+           ========================================================================== -->
+      <section class="hero-section" id="home">
+        
+        <!-- INITIAL OPENING SCREEN CONTENT (Strictly Centered Alignment) -->
+        <div class="hero-initial-viewport">
+          <div class="container hero-content-center">
+
+            <!-- Aura background glow behind title -->
+            <div class="hero-screen-glow" aria-hidden="true"></div>
+
+            <!-- Big Event Title with Aligned Techno 'O' and Multi-Color Screen Glow -->
+            <h1 class="hero-event-title">
+              <span>C</span><span class="cyber-o-wrap hero-o" aria-label="O">
+                <svg class="cyber-o-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="ring-outer" cx="50" cy="50" r="44" stroke="#00F0FF" stroke-width="5" stroke-dasharray="14 6 28 6 14 6" />
+                  <circle class="ring-inner" cx="50" cy="50" r="30" stroke="#BF00FF" stroke-width="3" stroke-dasharray="8 6" opacity="0.9" />
+                  <circle cx="50" cy="50" r="14" fill="#00F0FF" opacity="0.3" />
+                  <circle cx="50" cy="50" r="6" fill="#FFFFFF" />
+                  <line x1="50" y1="2" x2="50" y2="10" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" />
+                  <line x1="50" y1="90" x2="50" y2="98" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" />
+                  <line x1="2" y1="50" x2="10" y2="50" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" />
+                  <line x1="90" y1="50" x2="98" y2="50" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </span><span>DECRATZ</span> <span class="hero-year">'27</span>
+            </h1>
+
+            <!-- 3 Words Phrase: Create · Code · Conquer -->
+            <div class="hero-subphrase-badge">
+              <span class="subphrase-word">Create</span>
+              <span class="subphrase-dot">·</span>
+              <span class="subphrase-word">Code</span>
+              <span class="subphrase-dot">·</span>
+              <span class="subphrase-word">Conquer</span>
+            </div>
+
+            <!-- 3-Line Short Description -->
+            <p class="hero-short-desc">
+              Maharashtra’s premier 24-hour state-level hackathon organized for polytechnic and diploma students by Fr. Agnel Polytechnic, Vashi. Architecting breakthrough engineering solutions for real-world industry challenges.
+            </p>
+
+          </div>
+
+          <!-- Marquee stretching horizontally till the end (Full Bleed Edge-to-Edge) -->
+          <div class="hero-fullbleed-marquee" aria-label="Event Announcements">
+            <div class="marquee-track">
+              <span class="marquee-item highlight">CODECRATZ '27</span>
+              <span class="marquee-bullet">⚡</span>
+              <span class="marquee-item">REGISTRATIONS OPEN FOR ROUND 1 — 24-HOUR STATE-LEVEL HACKATHON FOR POLYTECHNIC STUDENTS</span>
+              <span class="marquee-bullet">⚡</span>
+              <span class="marquee-item highlight">CODECRATZ '27</span>
+              <span class="marquee-bullet">⚡</span>
+              <span class="marquee-item">REGISTRATIONS OPEN FOR ROUND 1 — 24-HOUR STATE-LEVEL HACKATHON FOR POLYTECHNIC STUDENTS</span>
+              <span class="marquee-bullet">⚡</span>
+              <span class="marquee-item highlight">CODECRATZ '27</span>
+              <span class="marquee-bullet">⚡</span>
+              <span class="marquee-item">REGISTRATIONS OPEN FOR ROUND 1 — 24-HOUR STATE-LEVEL HACKATHON FOR POLYTECHNIC STUDENTS</span>
+            </div>
+          </div>
+
+          <!-- Scroll Indicator -->
+          <div class="hero-scroll-indicator" aria-hidden="true">
+            <span class="scroll-txt">SCROLL TO EXPLORE</span>
+            <div class="scroll-chevron"></div>
+          </div>
+        </div>
+
+        <!-- SCROLLED HERO CONTENT (Instruction 2: ONLY ₹40,000 Prize Pool on Left, ONLY Attractive Timer on Right) -->
+        <div class="hero-scroll-content">
+          <div class="container">
+            <div class="hero-cards-grid">
+
+              <!-- Left Card: ONLY the ₹40,000 Prize Pool (Text below removed as requested!) -->
+              <div class="prize-showcase-card pure-prize-card">
+                <div class="card-glow-edge"></div>
+                <div class="prize-badge-row">
+                  <span class="prize-badge">GRAND CASH REWARD</span>
+                  <span class="prize-tag">TOTAL PRIZE POOL</span>
+                </div>
+                <div class="prize-value-display pure-value">
+                  <span class="currency-symbol">₹</span>
+                  <span class="amount">40,000</span>
+                  <span class="suffix">/-</span>
+                </div>
+              </div>
+
+              <!-- Right Card: ONLY the Attractive Timer (Unnecessary text removed as requested!) -->
+              <div class="countdown-showcase-card pure-timer-card">
+                <div class="card-glow-edge"></div>
+                <div class="countdown-header-row">
+                  <span class="countdown-badge">HACKATHON COMMENCES IN</span>
+                  <span class="countdown-date">16 JAN 2027</span>
+                </div>
+                <div class="countdown-grid" id="countdown-grid">
+                  <div class="timer-unit">
+                    <div class="timer-box">
+                      <span class="timer-val" id="timer-days">00</span>
+                    </div>
+                    <span class="timer-lbl">DAYS</span>
+                  </div>
+                  <div class="timer-sep">:</div>
+                  <div class="timer-unit">
+                    <div class="timer-box">
+                      <span class="timer-val" id="timer-hours">00</span>
+                    </div>
+                    <span class="timer-lbl">HOURS</span>
+                  </div>
+                  <div class="timer-sep">:</div>
+                  <div class="timer-unit">
+                    <div class="timer-box">
+                      <span class="timer-val" id="timer-mins">00</span>
+                    </div>
+                    <span class="timer-lbl">MINS</span>
+                  </div>
+                  <div class="timer-sep">:</div>
+                  <div class="timer-unit">
+                    <div class="timer-box">
+                      <span class="timer-val" id="timer-secs">00</span>
+                    </div>
+                    <span class="timer-lbl">SECS</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           02. ABOUT SECTION (Instruction 3: College Name at Top Center, Below: ONLY 1 Big Paragraph)
+           ========================================================================== -->
+      <section class="section-pad" id="about">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">MISSION & LEGACY</span>
+            <h2 class="section-title">About CODECRATZ '27</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              CODECRATZ '27 is a high-octane 24-hour state-level hackathon designed exclusively for diploma and polytechnic students across Maharashtra. Organised by Fr. Agnel Polytechnic, Vashi through the APV Student Council, this prestigious platform challenges ambitious engineering minds to ideate, code, and deploy functional prototypes that tackle critical industry challenges.
+            </p>
+          </div>
+
+          <div class="about-two-col-grid">
+
+            <!-- Left: College Name at Top Center, Below it ONLY 1 Big Paragraph (No pointers!) -->
+            <div class="about-col-card pure-college-card">
+              <div class="card-glow-edge"></div>
+              <h3 class="about-card-title text-center">Fr. Agnel Polytechnic, Vashi</h3>
+              <p class="about-card-text big-paragraph">
+                Established under the venerable Agnel Ashram Fathers, Fr. Agnel Polytechnic, Vashi has stood as a hallmark of technical excellence, discipline, and industry-oriented diploma engineering in Maharashtra for over four decades. Approved by AICTE, affiliated with the Maharashtra State Board of Technical Education (MSBTE), and recognized by the Directorate of Technical Education (DTE), the institution is dedicated to nurturing holistic problem-solvers and future technology architects. With ultra-modern specialized computing laboratories, high-speed gigabit fiber connectivity, advanced hardware prototyping facilities, and an inspiring campus culture driven by the APV Student Council, the polytechnic continuously fosters hands-on innovation and state-level developer competitions like CODECRATZ to propel ambitious young engineering minds into industry leadership.
+              </p>
+            </div>
+
+            <!-- Right: Campus Photo with Cyber Frame -->
+            <div class="about-col-card campus-photo-card">
+              <div class="card-glow-edge"></div>
+              <div class="campus-image-container">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80" alt="Fr. Agnel Polytechnic Vashi Campus" class="campus-main-img" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80';" />
+                <div class="campus-overlay-gradient"></div>
+                <div class="campus-badge-tag">
+                  <span class="campus-tag-icon">🏛️</span>
+                  <span>Fr. Agnel Complex, Sector 9A, Vashi</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           03. TIMELINE SECTION (PARALLAX Animation, IIT E-Summit Style, Title First)
+           ========================================================================== -->
+      <section class="section-pad timeline-section" id="timeline">
+        
+        <div class="timeline-parallax-bg" aria-hidden="true">
+          <div class="parallax-orb orb-1" data-speed="0.2"></div>
+          <div class="parallax-orb orb-2" data-speed="-0.3"></div>
+          <div class="parallax-ring ring-1" data-speed="0.15"></div>
+        </div>
+
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">EVENT RUNWAY</span>
+            <h2 class="section-title">Milestones & Timeline</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Eight strategic phases charting the journey from idea submission to the 24-hour on-campus grand finale. Click any milestone to expand full briefings.
+            </p>
+          </div>
+
+          <div class="timeline-track-wrapper">
+            <div class="timeline-central-spine" id="timeline-spine">
+              <div class="timeline-spine-glow" id="timeline-spine-fill"></div>
+            </div>
+
+            <div class="timeline-cards-list">
+
+              <!-- Phase 01 -->
+              <div class="milestone-card" data-milestone="1">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 01</span>
+                      <span class="milestone-date-badge">16 NOV 2026</span>
+                    </div>
+                    <h3 class="milestone-title">Portal Launch & Problem Statements Release</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Official launch of the CODECRATZ '27 registration portal. All 4 industry challenge tracks are revealed across polytechnic institutes in Maharashtra. Diploma students form 4-member teams from the same college and download official submission templates.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 02 -->
+              <div class="milestone-card" data-milestone="2">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 02</span>
+                      <span class="milestone-date-badge">18 NOV 2026</span>
+                    </div>
+                    <h3 class="milestone-title">Online Registration & PPT Submission Opens</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Online registration opens for all polytechnic colleges. Teams submit their preliminary architectural proposal using the standardized 8-slide PPT deck. Round 1 submission is completely free for all participating diploma institutions.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 03 -->
+              <div class="milestone-card" data-milestone="3">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 03</span>
+                      <span class="milestone-date-badge">10 DEC 2026</span>
+                    </div>
+                    <h3 class="milestone-title">Round 1 PPT Submission Deadline</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Final portal cutoff at 23:59 IST for round 1 idea proposals. Evaluation rubrics focus on problem comprehension, innovation index, technical viability, system architecture, and real-world implementation impact.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 04 -->
+              <div class="milestone-card" data-milestone="4">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 04</span>
+                      <span class="milestone-date-badge">18 DEC 2026</span>
+                    </div>
+                    <h3 class="milestone-title">Preliminary Evaluation & Technical Review</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Expert academic faculty and industry software engineers review all submitted solution architectures. Proposals undergo rigorous screening for technical complexity, originality, and feasibility within a 24-hour hackathon environment.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 05 -->
+              <div class="milestone-card" data-milestone="5">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 05</span>
+                      <span class="milestone-date-badge">28 DEC 2026</span>
+                    </div>
+                    <h3 class="milestone-title">Announcement of Top 16 Finalist Teams</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Official release of the Top 16 Shortlisted Teams (exactly 4 top teams per problem statement track). Finalists receive official invitation letters and confirm on-campus attendance with the ₹1,000 team participation fee.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 06 -->
+              <div class="milestone-card" data-milestone="6">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 06</span>
+                      <span class="milestone-date-badge">06 JAN 2027</span>
+                    </div>
+                    <h3 class="milestone-title">Finalist Confirmation & ID Verification Cutoff</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Deadline for shortlisted teams to submit college NOCs, valid student ID cards, and mentor confirmation forms. Waitlisted teams will be elevated if any slot remains unconfirmed by 18:00 IST.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 07 -->
+              <div class="milestone-card" data-milestone="7">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 07</span>
+                      <span class="milestone-date-badge">16 JAN 2027</span>
+                    </div>
+                    <h3 class="milestone-title">Hackathon Kickoff & 24-Hour Coding Battle</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      09:00 AM reporting at Fr. Agnel Polytechnic Vashi. Teams set up workstations in the Central Computing Labs. 24-hour countdown starts at 11:00 AM with 3 consecutive milestone mentoring and evaluation rounds.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phase 08 -->
+              <div class="milestone-card" data-milestone="8">
+                <div class="milestone-node">
+                  <span class="node-dot"></span>
+                </div>
+                <div class="milestone-content-box">
+                  <div class="milestone-header">
+                    <div class="milestone-meta-row">
+                      <span class="milestone-number">PHASE 08</span>
+                      <span class="milestone-date-badge">17 JAN 2027</span>
+                    </div>
+                    <h3 class="milestone-title">Grand Finale, Live Demos & Award Ceremony</h3>
+                    <button class="milestone-toggle-btn" aria-expanded="false">
+                      <span class="btn-text">View Full Details</span>
+                      <span class="btn-icon">▾</span>
+                    </button>
+                  </div>
+                  <div class="milestone-drawer">
+                    <p class="drawer-text">
+                      Coding stops at 11:00 AM. Final live prototype demonstrations before industry jury panels. Grand valedictory ceremony at Fr. Agnel Auditorium with ₹40,000 in cash awards, trophies, and certificates.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           04. PROBLEM STATEMENTS (Instruction 4: ONLY Main Title + 1 Sentence Short Desc + 2 Buttons)
+           ========================================================================== -->
+      <section class="section-pad" id="problems">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">CHALLENGE TRACKS</span>
+            <h2 class="section-title">Problem Statements</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Four cutting-edge industry problem domains. Each track features an independent ₹10,000 Champion Prize Pool.
+            </p>
+          </div>
+
+          <!-- 4 Cards, 2 in 1 Line Horizontally -->
+          <div class="problems-2col-grid">
+
+            <!-- Card 01: AI Track (Electric Cyan Theme) -->
+            <div class="ps-card theme-cyan">
+              <div class="card-glow-edge"></div>
+              <div class="ps-card-header">
+                <div class="ps-icon-badge cyan-glow">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                    <line x1="12" y1="2" x2="12" y2="5"></line>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="5" y2="12"></line>
+                    <line x1="19" y1="12" x2="22" y2="12"></line>
+                  </svg>
+                </div>
+                <div class="ps-track-meta">
+                  <span class="ps-track-tag cyan-tag">TRACK 01 // AI & VISION</span>
+                  <span class="ps-prize-pill">₹10,000 PRIZE</span>
+                </div>
+              </div>
+
+              <h3 class="ps-title">Next-Gen AI Campus Safety & Crowd Intelligence</h3>
+              <p class="ps-desc">
+                Architect an intelligent computer vision pipeline capable of real-time crowd density estimation, anomaly detection, and emergency egress route optimization.
+              </p>
+
+              <div class="ps-card-actions">
+                <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="ps-action-btn register-btn btn-cyan">
+                  <span>Register Now</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+                <button class="ps-action-btn details-btn btn-outline-cyan view-problem-btn" data-problem-id="PS-01">
+                  <span>View Full Details</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 02: Web3 Track (Electric Purple Theme) -->
+            <div class="ps-card theme-purple">
+              <div class="card-glow-edge"></div>
+              <div class="ps-card-header">
+                <div class="ps-icon-badge purple-glow">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#BF00FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                </div>
+                <div class="ps-track-meta">
+                  <span class="ps-track-tag purple-tag">TRACK 02 // WEB3 & SMART CONTRACTS</span>
+                  <span class="ps-prize-pill">₹10,000 PRIZE</span>
+                </div>
+              </div>
+
+              <h3 class="ps-title">Tamper-Proof Academic Credential & Skill Verification</h3>
+              <p class="ps-desc">
+                Develop a zero-knowledge verifiable diploma registry utilizing EVM smart contracts and cryptographic certificates to eliminate academic marksheet forgery.
+              </p>
+
+              <div class="ps-card-actions">
+                <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="ps-action-btn register-btn btn-purple">
+                  <span>Register Now</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+                <button class="ps-action-btn details-btn btn-outline-purple view-problem-btn" data-problem-id="PS-02">
+                  <span>View Full Details</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 03: FinTech Track (Emerald Green Theme) -->
+            <div class="ps-card theme-green">
+              <div class="card-glow-edge"></div>
+              <div class="ps-card-header">
+                <div class="ps-icon-badge green-glow">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#00FF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                    <circle cx="6" cy="15" r="1.5"></circle>
+                    <path d="M14 15h4"></path>
+                  </svg>
+                </div>
+                <div class="ps-track-meta">
+                  <span class="ps-track-tag green-tag">TRACK 03 // FINTECH & SECURE SYSTEMS</span>
+                  <span class="ps-prize-pill">₹10,000 PRIZE</span>
+                </div>
+              </div>
+
+              <h3 class="ps-title">Autonomous Cashless Campus Micro-Payments & Credit</h3>
+              <p class="ps-desc">
+                Engineer a high-concurrency offline-resilient micro-payment system tailored for campus cafeterias and stores with secure RFID/QR tokens and budget guardrails.
+              </p>
+
+              <div class="ps-card-actions">
+                <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="ps-action-btn register-btn btn-green">
+                  <span>Register Now</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+                <button class="ps-action-btn details-btn btn-outline-green view-problem-btn" data-problem-id="PS-03">
+                  <span>View Full Details</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 04: Open Innovation Track (Coral Pink Theme) -->
+            <div class="ps-card theme-pink">
+              <div class="card-glow-edge"></div>
+              <div class="ps-card-header">
+                <div class="ps-icon-badge pink-glow">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FF3366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="4" r="2"></circle>
+                    <path d="M4 8h16"></path>
+                    <path d="M12 8v12"></path>
+                    <path d="M8 12l4-2 4 2"></path>
+                    <path d="M9 20l3-5 3 5"></path>
+                  </svg>
+                </div>
+                <div class="ps-track-meta">
+                  <span class="ps-track-tag pink-tag">TRACK 04 // OPEN INNOVATION & EDTECH</span>
+                  <span class="ps-prize-pill">₹10,000 PRIZE</span>
+                </div>
+              </div>
+
+              <h3 class="ps-title">Accessible Multimodal Learning Platform for Differently-Abled</h3>
+              <p class="ps-desc">
+                Construct an inclusive adaptive learning companion that converts technical polytechnic lecture notes into tactile outlines, sign avatars, and voice code editors.
+              </p>
+
+              <div class="ps-card-actions">
+                <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="ps-action-btn register-btn btn-pink">
+                  <span>Register Now</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+                <button class="ps-action-btn details-btn btn-outline-pink view-problem-btn" data-problem-id="PS-04">
+                  <span>View Full Details</span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           05. RULES & GUIDELINES (Instruction 5: Centered Titles & Centered Content in PPT/WhatsApp Cards)
+           ========================================================================== -->
+      <section class="section-pad" id="rules">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">COMPLIANCE & PROTOCOLS</span>
+            <h2 class="section-title">Rules & Guidelines</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Strict rules to ensure fair play, academic integrity, and professional standards throughout CODECRATZ '27.
+            </p>
+          </div>
+
+          <!-- Rules 2-Column Grid (Titles Centered!) -->
+          <div class="rules-grid">
+
+            <!-- General Rules Card -->
+            <div class="rules-card">
+              <div class="card-glow-edge"></div>
+              <div class="rules-card-header centered-header">
+                <span class="rules-card-icon">📋</span>
+                <h3 class="rules-card-title">General Rules</h3>
+              </div>
+              <ul class="rules-list">
+                <li>
+                  <span class="rule-num">01</span>
+                  <span><strong>Eligibility:</strong> Open strictly to bona fide diploma / polytechnic students studying across recognized institutes in Maharashtra.</span>
+                </li>
+                <li>
+                  <span class="rule-num">02</span>
+                  <span><strong>Team Formation:</strong> Teams must consist of exactly 4 members from the same polytechnic institute. Inter-college teams are not permitted.</span>
+                </li>
+                <li>
+                  <span class="rule-num">03</span>
+                  <span><strong>Verification:</strong> All team members must produce valid college photo ID cards and an official institutional NOC upon on-campus check-in.</span>
+                </li>
+                <li>
+                  <span class="rule-num">04</span>
+                  <span><strong>Round 1 Submission:</strong> Online idea proposal submission is completely <strong>free of charge</strong> for all registered diploma teams.</span>
+                </li>
+                <li>
+                  <span class="rule-num">05</span>
+                  <span><strong>Originality:</strong> All architectural solutions, codebases, and logic must be developed organically by the registered team. Plagiarism results in instant disqualification.</span>
+                </li>
+                <li>
+                  <span class="rule-num">06</span>
+                  <span><strong>Code of Conduct:</strong> Professional decorum, ethical conduct, and mutual respect are mandatory. Any malpractice leads to immediate termination of participation.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Competition Rules Card -->
+            <div class="rules-card">
+              <div class="card-glow-edge"></div>
+              <div class="rules-card-header centered-header">
+                <span class="rules-card-icon">⚡</span>
+                <h3 class="rules-card-title">Competition Rules</h3>
+              </div>
+              <ul class="rules-list">
+                <li>
+                  <span class="rule-num">01</span>
+                  <span><strong>24-Hour Non-Stop Sprint:</strong> The hackathon commences at 11:00 AM on 16 Jan 2027 and concludes promptly at 11:00 AM on 17 Jan 2027.</span>
+                </li>
+                <li>
+                  <span class="rule-num">02</span>
+                  <span><strong>Clean Slate Development:</strong> No pre-written application code is allowed. Open-source libraries, frameworks, and public APIs are permitted with proper attribution.</span>
+                </li>
+                <li>
+                  <span class="rule-num">03</span>
+                  <span><strong>Three Mentoring Rounds:</strong> Teams undergo 3 mandatory checkpoint evaluations by industry mentors and academic faculty during the 24-hour sprint.</span>
+                </li>
+                <li>
+                  <span class="rule-num">04</span>
+                  <span><strong>Git Version Control:</strong> All code commits must be pushed regularly to a fresh public GitHub repository initialized during the opening ceremony.</span>
+                </li>
+                <li>
+                  <span class="rule-num">05</span>
+                  <span><strong>Shortlisted Team Fee:</strong> Only the Top 16 Shortlisted Teams chosen for the on-campus finale pay a nominal registration fee of <strong>₹1,000 per team</strong>.</span>
+                </li>
+                <li>
+                  <span class="rule-num">06</span>
+                  <span><strong>Jury Verdict:</strong> The evaluation criteria encompass innovation, technical execution, UI/UX polish, and prototype viability. The jury’s verdict is final and binding.</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- TWO RESOURCE CARDS (Instruction 5: Centered Content in Respective Cards, Properly Aligned) -->
+          <div class="rules-resource-section">
+            <div class="resource-cards-grid">
+
+              <!-- Card 1: Official PPT Template (Centered) -->
+              <div class="resource-card ppt-resource-card centered-resource-card">
+                <div class="holographic-glow"></div>
+                <div class="resource-card-inner centered-card-inner">
+                  <div class="resource-icon-wrap cyan-glow">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </div>
+                  <div class="resource-badge-row centered-badges">
+                    <span class="res-badge cyan">MANDATORY FORMAT</span>
+                    <span class="res-format">.PPTX / 8 SLIDES</span>
+                  </div>
+                  <h3 class="resource-title text-center">Download Official PPT Template</h3>
+                  <p class="resource-desc text-center">
+                    Standardized solution architecture template required for Round 1 proposal screening. Submissions not following this structure will not be evaluated.
+                  </p>
+                  <a href="https://apvcouncil.in/codecratz/Codecratz'26%20Ppt.pptx" target="_blank" rel="noopener noreferrer" class="resource-cta-btn cyan-cta">
+                    <span class="cta-icon">⬇</span>
+                    <span>Download PPT Template</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Card 2: Official WhatsApp Community (Centered) -->
+              <div class="resource-card whatsapp-resource-card centered-resource-card">
+                <div class="holographic-glow green"></div>
+                <div class="resource-card-inner centered-card-inner">
+                  <div class="resource-icon-wrap green-glow">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#00FF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                  </div>
+                  <div class="resource-badge-row centered-badges">
+                    <span class="res-badge green">LIVE COORDINATION</span>
+                    <span class="res-format">OFFICIAL CHANNEL</span>
+                  </div>
+                  <h3 class="resource-title text-center">Join Official WhatsApp Community</h3>
+                  <p class="resource-desc text-center">
+                    Connect with the APV Student Council, receive instantaneous announcements, webinar updates, deadline reminders, and ask technical queries in real-time.
+                  </p>
+                  <a href="https://chat.whatsapp.com/I6yC432VtkWEVFyVssMmfz?mode=wwt" target="_blank" rel="noopener noreferrer" class="resource-cta-btn green-cta">
+                    <span class="cta-icon">💬</span>
+                    <span>Join WhatsApp Community</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           06. PREVIOUS WINNERS (Full-Bleed Marquee Stretches Horizontally Till The End)
+           ========================================================================== -->
+      <section class="section-pad winners-section" id="winners">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">HALL OF FAME</span>
+            <h2 class="section-title">Previous Champions of CODECRATZ</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Inspiring engineering excellence from past editions. Click any team photo to view details.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="winners-fullbleed-viewport" id="winners-marquee-wrap">
+          <div class="winners-marquee-track">
+            <div class="winner-thumb-box" data-winner-index="0" title="Click to view Team SyntaxErrors">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team SyntaxErrors" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="1" title="Click to view Team CyberKnights">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Team CyberKnights" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="2" title="Click to view Team ByteBrigade">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Team ByteBrigade" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="3" title="Click to view Team CodeCrafters">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Team CodeCrafters" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <!-- Seamless loop duplicate set -->
+            <div class="winner-thumb-box" data-winner-index="0" title="Click to view Team SyntaxErrors">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Team SyntaxErrors" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="1" title="Click to view Team CyberKnights">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Team CyberKnights" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="2" title="Click to view Team ByteBrigade">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Team ByteBrigade" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+            <div class="winner-thumb-box" data-winner-index="3" title="Click to view Team CodeCrafters">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Team CodeCrafters" loading="lazy" />
+              <div class="winner-hover-pill">View Details</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           07. SPONSORS SECTION (Exactly 2 Sponsors, 3D Flip Card)
+           ========================================================================== -->
+      <section class="section-pad" id="sponsors">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">COLLABORATIVE ECOSYSTEM</span>
+            <h2 class="section-title">Our Proud Sponsors</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Partnering with visionary media and creative tech enterprises to deliver an unforgettable hackathon experience.
+            </p>
+          </div>
+
+          <div class="sponsors-flip-grid">
+
+            <!-- Sponsor 1: Ccube Media -->
+            <div class="flip-card-wrapper" tabindex="0" role="button" aria-label="Ccube Media Sponsor Card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="card-glow-edge"></div>
+                  <div class="front-logo-box">
+                    <img src="https://apvcouncil.in/codecratz/CcubeMedia.webp" alt="Ccube Media Logo" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Ccube&backgroundColor=0E1118';" />
+                  </div>
+                  <h3 class="sponsor-company-name">Ccube Media</h3>
+                  <div class="sponsor-title-badge">Official Media Partner</div>
+                  <span class="flip-hint-text">Hover or tap to read details</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="card-glow-edge"></div>
+                  <h4 class="back-title">Ccube Media</h4>
+                  <div class="back-subtitle">Official Media Partner</div>
+                  <p class="back-desc">
+                    Premier digital media and creative technology agency driving high-impact digital experiences, video journalism, and student developer community storytelling across Maharashtra.
+                  </p>
+                  <ul class="back-deliverables-list">
+                    <li>✓ Official Hackathon Live Stream Production</li>
+                    <li>✓ Cinematic Video Coverage & Aftermovie</li>
+                    <li>✓ State-Wide Press & Social Campaign Distribution</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sponsor 2: Ccube Studios -->
+            <div class="flip-card-wrapper" tabindex="0" role="button" aria-label="Ccube Studios Sponsor Card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <div class="card-glow-edge"></div>
+                  <div class="front-logo-box">
+                    <img src="https://apvcouncil.in/codecratz/CcubeMedia.webp" alt="Ccube Studios Logo" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/bottts/svg?seed=CcubeStudios&backgroundColor=0E1118';" />
+                  </div>
+                  <h3 class="sponsor-company-name">Ccube Studios</h3>
+                  <div class="sponsor-title-badge">Creative Production Partner</div>
+                  <span class="flip-hint-text">Hover or tap to read details</span>
+                </div>
+                <div class="flip-card-back">
+                  <div class="card-glow-edge"></div>
+                  <h4 class="back-title">Ccube Studios</h4>
+                  <div class="back-subtitle">Creative Production Partner</div>
+                  <p class="back-desc">
+                    Specializing in cutting-edge motion architecture, experiential event branding, and high-fidelity visual media production that gives CODECRATZ its distinctive futuristic brand presence.
+                  </p>
+                  <ul class="back-deliverables-list">
+                    <li>✓ Keynote Motion Graphics & Stage Visuals</li>
+                    <li>✓ Ceremonial Trophy & Winner Reel Design</li>
+                    <li>✓ Interactive Visual Assets & Virtual Stage Displays</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           08. VENUE & HOW TO REACH (Instruction 6: Clickable Google Map Photo)
+           ========================================================================== -->
+      <section class="section-pad" id="location">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <h2 class="section-title">Venue & How to Reach?</h2>
+            <div class="title-underline"></div>
+          </div>
+
+          <div class="venue-cards-grid">
+
+            <!-- Left Card: Real Interactive Google Map -->
+            <div class="venue-map-card">
+              <div class="card-glow-edge"></div>
+              <div class="interactive-map-container">
+                <iframe 
+                  src="https://maps.google.com/maps?q=Fr.+Agnel+Polytechnic,+3XGR%2B6G6,+Juhu+Chowpatty+Marg,+Juhu+Nagar,+Sector+9A,+Vashi,+Navi+Mumbai,+Maharashtra+400703&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  class="google-map-embed-frame"
+                  title="Google Maps Location of Fr. Agnel Polytechnic Vashi"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=Fr.+Agnel+Polytechnic,+3XGR%2B6G6,+Juhu+Chowpatty+Marg,+Juhu+Nagar,+Sector+9A,+Vashi,+Navi+Mumbai" target="_blank" rel="noopener noreferrer" class="map-floating-overlay-badge" title="Open full map in Google Maps app">
+                  <span class="badge-dot"></span>
+                  <span>Open in Google Maps ↗</span>
+                </a>
+              </div>
+              <div class="venue-card-bottom">
+                <div class="venue-address-block">
+                  <div class="address-line-strong">
+                    <span>Fr. Agnel Polytechnic</span>
+                    <span class="venue-rating-badge">★ 4.6 (592)</span>
+                  </div>
+                  <div class="address-line-sub">3XGR+6G6, Juhu Chowpatty Marg, Juhu Nagar, Sector 9A, Vashi, Navi Mumbai, Maharashtra 400703</div>
+                </div>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Fr.+Agnel+Polytechnic,+Sector+9A,+Vashi,+Navi+Mumbai" target="_blank" rel="noopener noreferrer" class="open-maps-btn">
+                  <span>Open Directions</span>
+                  <span class="btn-arrow">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Card: 3 Transport Tabs, Completely Fills Card with 3 Clean Points -->
+            <div class="venue-transit-card">
+              <div class="card-glow-edge"></div>
+              <div class="transit-tabs-header" role="tablist">
+                <button class="transit-tab active" data-transit="train" role="tab" aria-selected="true">
+                  <span>🚆 By Train</span>
+                </button>
+                <button class="transit-tab" data-transit="car" role="tab" aria-selected="false">
+                  <span>🚗 By Car</span>
+                </button>
+                <button class="transit-tab" data-transit="bus" role="tab" aria-selected="false">
+                  <span>🚌 By Bus</span>
+                </button>
+              </div>
+
+              <div class="transit-content-fill" id="transit-content-box">
+                <ul class="transit-bullet-list">
+                  <li>Nearest railway station is Vashi (Harbour Line / Trans-Harbour Line), approximately 2.1 km from campus.</li>
+                  <li>Direct connecting local trains run continuously from CSMT, Panvel, Thane, and Nerul.</li>
+                  <li>Auto-rickshaws and NMMT feeder buses are directly available outside Vashi station west/east gates (8-10 min transit).</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           09. GLIMPSE OF CODECRATZ'26 (Instruction 7: Continuous Flowing Image Stream,
+               Video starts large then smoothly scales to medium on scroll)
+           ========================================================================== -->
+      <section class="section-pad glimpse-section" id="gallery">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">CINEMATIC RECAP</span>
+            <h2 class="section-title">Glimpse of CODECRATZ'26</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Relive the electric energy, intense night hacking, and breakthrough prototypes from last year’s state finale.
+            </p>
+          </div>
+
+          <div class="glimpse-scroll-stage" id="glimpse-scroll-stage">
+
+            <!-- Left Flanking Stream (6 items: 3 duplicated for 100% continuous infinite flow) -->
+            <div class="glimpse-flank flank-left" id="flank-left">
+              <div class="stream-track-up">
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 1" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 2" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 3" /></div>
+                <!-- Duplicate items for seamless continuous loop -->
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 1" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 2" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 3" /></div>
+              </div>
+            </div>
+
+            <!-- Center Video Console with Scroll Transition from Big to Medium -->
+            <div class="glimpse-video-console" id="glimpse-console">
+              <div class="console-hud-bracket top-left"></div>
+              <div class="console-hud-bracket top-right"></div>
+              <div class="console-hud-bracket bottom-left"></div>
+              <div class="console-hud-bracket bottom-right"></div>
+
+              <div class="video-container" id="video-wrapper">
+                <video id="glimpse-video" preload="metadata" loop playsinline muted>
+                  <source src="assets/glimpse.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+
+                <div class="video-controls-bar" id="video-controls">
+                  <button class="v-btn play-pause-btn" id="v-play-btn" aria-label="Play or Pause Video">
+                    <span class="v-icon">▶</span>
+                  </button>
+                  <div class="v-seek-bar-track" id="v-seek-track">
+                    <div class="v-seek-fill" id="v-seek-fill"></div>
+                  </div>
+                  <span class="v-time-display" id="v-time">0:00 / 0:00</span>
+                  <button class="v-btn mute-btn" id="v-mute-btn" aria-label="Mute or Unmute Audio">
+                    <span class="v-icon">🔇</span>
+                  </button>
+                  <button class="v-btn fs-btn" id="v-fs-btn" aria-label="Toggle Fullscreen">
+                    <span class="v-icon">⛶</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Flanking Stream (6 items: 3 duplicated for 100% continuous infinite flow) -->
+            <div class="glimpse-flank flank-right" id="flank-right">
+              <div class="stream-track-down">
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 4" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 5" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 6" /></div>
+                <!-- Duplicate items for seamless continuous loop -->
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 4" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 5" /></div>
+                <div class="stream-item"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=80" alt="Hackathon moment 6" /></div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           10. CONTACT US SECTION (APV Council 2026-27: Kept Intact as Requested)
+           ========================================================================== -->
+      <section class="section-pad" id="contact">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">STUDENT STEERING LEADERSHIP</span>
+            <h2 class="section-title">APV Council 2026-27</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              The student organizers leading CODECRATZ '27. Reach out directly for technical assistance or event participation inquiries.
+            </p>
+          </div>
+
+          <!-- Category 1: Technical Queries -->
+          <div class="council-category-block">
+            <div class="category-header-wrap text-center">
+              <h3 class="council-category-title">Technical Queries</h3>
+              <div class="category-sub-bar"></div>
+            </div>
+
+            <div class="council-cards-grid">
+
+              <!-- Tech Member 1 -->
+              <div class="council-card float-anim-1">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=700&q=80" alt="Atharva Patil" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Atharva Patil</h4>
+                  <div class="member-role">Technical Lead & Full-Stack Architect</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820112345" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98201 12345</span>
+                    </button>
+                    <a href="mailto:atharva.tech@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">atharva.tech@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/atharva-patil-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/atharva_apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tech Member 2 -->
+              <div class="council-card float-anim-2">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=700&q=80" alt="Prathamesh Shinde" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Prathamesh Shinde</h4>
+                  <div class="member-role">Systems & Network Infrastructure Head</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820223456" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98202 23456</span>
+                    </button>
+                    <a href="mailto:prathamesh.shinde@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">prathamesh.shinde@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/prathamesh-shinde-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/prathamesh_shinde" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tech Member 3 -->
+              <div class="council-card float-anim-3">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&h=700&q=80" alt="Sneha Kulkarni" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Sneha Kulkarni</h4>
+                  <div class="member-role">Platform Engineer & Track Lead</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820334567" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98203 34567</span>
+                    </button>
+                    <a href="mailto:sneha.kulkarni@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">sneha.kulkarni@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/sneha-kulkarni-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/sneha_kulkarni" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tech Member 4 -->
+              <div class="council-card float-anim-1">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&h=700&q=80" alt="Rohan Deshmukh" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Rohan Deshmukh</h4>
+                  <div class="member-role">DevOps & Evaluation Portal Architect</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820445678" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98204 45678</span>
+                    </button>
+                    <a href="mailto:rohan.deshmukh@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">rohan.deshmukh@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/rohan-deshmukh-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/rohan_deshmukh" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Category 2: Event Queries -->
+          <div class="council-category-block" style="margin-top: 4rem;">
+            <div class="category-header-wrap text-center">
+              <h3 class="council-category-title">Event Queries</h3>
+              <div class="category-sub-bar"></div>
+            </div>
+
+            <div class="council-cards-grid">
+
+              <!-- Event Member 1 -->
+              <div class="council-card float-anim-2">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&h=700&q=80" alt="Ananya Joshi" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Ananya Joshi</h4>
+                  <div class="member-role">General Secretary — APV Student Council</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820556789" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98205 56789</span>
+                    </button>
+                    <a href="mailto:ananya.joshi@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">ananya.joshi@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/ananya-joshi-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/ananya_joshi" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event Member 2 -->
+              <div class="council-card float-anim-3">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&h=700&q=80" alt="Aditya Sawant" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Aditya Sawant</h4>
+                  <div class="member-role">Vice President & Hackathon Convener</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820667890" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98206 67890</span>
+                    </button>
+                    <a href="mailto:aditya.sawant@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">aditya.sawant@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/aditya-sawant-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/aditya_sawant" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event Member 3 -->
+              <div class="council-card float-anim-1">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=700&q=80" alt="Tanvi Parab" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Tanvi Parab</h4>
+                  <div class="member-role">Public Relations & College Outreach Head</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820778901" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98207 78901</span>
+                    </button>
+                    <a href="mailto:tanvi.parab@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">tanvi.parab@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/tanvi-parab-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/tanvi_parab" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event Member 4 -->
+              <div class="council-card float-anim-2">
+                <div class="card-glow-edge"></div>
+                <div class="council-photo-wrap">
+                  <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&h=700&q=80" alt="Yash Gaikwad" class="council-rect-img" />
+                </div>
+                <div class="council-info-body text-center">
+                  <h4 class="member-name">Yash Gaikwad</h4>
+                  <div class="member-role">Hospitality & Logistics Lead</div>
+                  
+                  <div class="member-contacts-stack">
+                    <button class="contact-full-btn phone-copy-btn" data-phone="+919820889012" title="Click to copy phone number">
+                      <span class="c-icon">📞</span>
+                      <span class="c-val">+91 98208 89012</span>
+                    </button>
+                    <a href="mailto:yash.gaikwad@apvcouncil.in" class="contact-full-btn email-link-btn" title="Send email">
+                      <span class="c-icon">✉️</span>
+                      <span class="c-val">yash.gaikwad@apvcouncil.in</span>
+                    </a>
+                    <div class="social-actions-duo">
+                      <a href="https://www.linkedin.com/in/yash-gaikwad-apv" target="_blank" rel="noopener noreferrer" class="social-duo-btn linkedin" title="LinkedIn Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/></svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a href="https://instagram.com/yash_gaikwad" target="_blank" rel="noopener noreferrer" class="social-duo-btn instagram" title="Instagram Profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           11. FREQUENTLY ASKED QUESTIONS (FAQ Accordion - Kept As Is)
+           ========================================================================== -->
+      <section class="section-pad" id="faq">
+        <div class="container">
+
+          <div class="section-title-wrap text-center">
+            <span class="section-kicker">COMMON INQUIRIES</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="title-underline"></div>
+            <p class="section-lead-center">
+              Clear answers to essential questions regarding registration, eligibility, evaluation, and on-campus arrangements.
+            </p>
+          </div>
+
+          <div class="faq-accordion-wrap">
+
+            <div class="faq-item">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span>Who is eligible to participate in CODECRATZ '27?</span>
+                <span class="faq-chevron">▾</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>Participation is strictly open to diploma and polytechnic engineering students currently enrolled across AICTE/MSBTE-recognized polytechnic colleges in Maharashtra. Degree engineering students are not eligible.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span>What is the registration fee structure?</span>
+                <span class="faq-chevron">▾</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>Round 1 online idea registration and PPT deck submission is completely <strong>FREE OF CHARGE</strong>. Only the Top 16 Finalist teams shortlisted for the 24-hour on-campus finale pay a ₹1,000 confirmation fee per team.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span>What are the team size and composition guidelines?</span>
+                <span class="faq-chevron">▾</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>Each team must consist of exactly 4 members from the same polytechnic college. You may have members from different diploma branches (Computer, IT, AI/ML, Electronics, etc.) within the same institution.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span>What on-campus facilities are provided during the 24 hours?</span>
+                <span class="faq-chevron">▾</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>Fr. Agnel Polytechnic provides air-conditioned high-speed computer labs, power outlets for every desk, ultra-fast gigabit campus internet, continuous refreshments, midnight snacks, full meals, and secure rest areas.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question-btn" aria-expanded="false">
+                <span>How will the ₹40,000 cash prize pool be disbursed?</span>
+                <span class="faq-chevron">▾</span>
+              </button>
+              <div class="faq-answer-panel">
+                <p>Each of the four problem statements carries an independent ₹10,000 cash prize awarded to its respective track champion, along with official trophies, MSBTE-recognized achievement certificates, and direct industry recognition.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==========================================================================
+           12. FOOTER (Kept Exactly As Is — Perfect!)
+         ========================================================================== -->
+    <footer class="site-footer" id="site-footer">
+      <div class="container">
+
+        <div class="footer-huge-statement">
+          <span class="statement-letter">C</span>
+          <span class="cyber-o-wrap footer-o" aria-label="O">
+            <svg class="cyber-o-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle class="ring-outer" cx="50" cy="50" r="44" stroke="#00F0FF" stroke-width="6" stroke-dasharray="14 6 28 6 14 6" />
+              <circle class="ring-inner" cx="50" cy="50" r="30" stroke="#BF00FF" stroke-width="3" stroke-dasharray="8 6" opacity="0.8" />
+              <circle cx="50" cy="50" r="14" fill="#00F0FF" opacity="0.25" />
+              <circle cx="50" cy="50" r="6" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="statement-letter">D</span>
+          <span class="statement-letter">E</span>
+          <span class="statement-letter">C</span>
+          <span class="statement-letter">R</span>
+          <span class="statement-letter">A</span>
+          <span class="statement-letter">T</span>
+          <span class="statement-letter">Z</span>
+          <span class="statement-space">&nbsp;</span>
+          <span class="statement-quote">'</span>
+          <span class="statement-year">2</span>
+          <span class="statement-year">7</span>
+        </div>
+
+        <div class="footer-columns-grid">
+
+          <div class="footer-col col-about">
+            <h4 class="footer-col-heading">About CODECRATZ '27</h4>
+            <p class="footer-about-text">
+              A 24-hours state-level coding competition for polytechnic students across Maharashtra.
+            </p>
+            <p class="footer-about-sub">
+              Organized with pride by <strong>APV Student Council, Fr. Agnel Polytechnic, Vashi</strong>.
+            </p>
+          </div>
+
+          <div class="footer-col col-links">
+            <h4 class="footer-col-heading">Quick Links</h4>
+            <ul class="footer-links-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About CodeCratz</a></li>
+              <li><a href="#timeline">Event Runway</a></li>
+              <li><a href="#problems">Problem Statements</a></li>
+              <li><a href="#rules">Rules & Guidelines</a></li>
+              <li><a href="#location">Campus & Transit</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col col-inquiries">
+            <h4 class="footer-col-heading">Official Inquiries</h4>
+            <p class="inquiry-line">
+              <span class="inquiry-label">General Email:</span>
+              <a href="mailto:423agnel@gmail.com" class="inquiry-email">423agnel@gmail.com</a>
+            </p>
+            <p class="inquiry-address">
+              Sector 9A, Vashi, Navi Mumbai, Maharashtra 400703, India
+            </p>
+            <div class="footer-register-wrap">
+              <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="footer-register-btn">
+                <span>Register NOW</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+          <div class="footer-copyright">
+            © 2026–2027 Fr. Agnel Polytechnic, Vashi. All rights reserved.
+          </div>
+          <div class="footer-social-row">
+            <a href="https://instagram.com/codecratz" target="_blank" rel="noopener noreferrer" class="footer-social-box" title="Follow us on Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/agnel-polytechnic-vashi-council" target="_blank" rel="noopener noreferrer" class="footer-social-box" title="Connect on LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c.94 0 1.7-.76 1.7-1.7s-.76-1.7-1.7-1.7-1.7.76-1.7 1.7.76 1.7 1.7 1.7m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
+              </svg>
+            </a>
+            <a href="mailto:423agnel@gmail.com" class="footer-social-box" title="Email APV Council">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       VIEW FULL DETAILS MODAL FOR PROBLEM STATEMENTS (Instruction 4)
+       Title ➔ 1. Problem Description ➔ 2. Desired Solution Features 
+       ➔ 3. Brownie Point Features ➔ 4. Recommend Techstack ➔ Register & Close Buttons
+       ========================================================================== -->
+  <div id="problem-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-container ps-details-modal">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close dialog">✕</button>
+      
+      <div class="modal-header-block">
+        <div class="modal-badge-row">
+          <span class="modal-track-badge" id="modal-track-badge">TRACK 01 // AI & VISION</span>
+          <span class="modal-prize-tag">₹10,000 PRIZE POOL</span>
+        </div>
+        <h3 class="modal-title" id="modal-track-title">Problem Statement Title</h3>
+      </div>
+      
+      <div class="modal-body-block">
+        <!-- 1st Heading: Problem Description -->
+        <div class="modal-field-group">
+          <h4 class="modal-heading-label">1. Problem Description</h4>
+          <p class="modal-desc" id="modal-full-desc"></p>
+        </div>
+
+        <!-- 2nd Heading: Desired Solution Features -->
+        <div class="modal-field-group">
+          <h4 class="modal-heading-label">2. Desired Solution Features</h4>
+          <ul class="modal-bullet-list" id="modal-desired-features"></ul>
+        </div>
+
+        <!-- 3rd Heading: Brownie Point Features -->
+        <div class="modal-field-group">
+          <h4 class="modal-heading-label">3. Brownie Point Features</h4>
+          <ul class="modal-bullet-list brownie-list" id="modal-brownie-features"></ul>
+        </div>
+
+        <!-- 4th Heading: Recommend Techstack -->
+        <div class="modal-field-group">
+          <h4 class="modal-heading-label">4. Recommend Techstack</h4>
+          <div class="modal-techstack-box" id="modal-techstack"></div>
+        </div>
+      </div>
+      
+      <!-- At end: Registration button on LEFT, Close button on RIGHT -->
+      <div class="modal-footer-block ps-modal-footer">
+        <a href="https://forms.gle/4SUvZV3XW7ZuRMXdA" target="_blank" rel="noopener noreferrer" class="modal-reg-btn" id="modal-register-btn">
+          <span>Register Now</span>
+          <span class="cta-arrow">↗</span>
+        </a>
+        <button class="modal-close-action-btn" id="modal-bottom-close">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Photo Details Modal -->
+  <div id="winner-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-container winner-modal-box">
+      <button class="modal-close-btn" id="winner-modal-close" aria-label="Close dialog">✕</button>
+      <div class="winner-modal-content">
+        <div class="winner-modal-img-wrap">
+          <img id="winner-modal-img" src="" alt="Winning Team Photo" />
+        </div>
+        <div class="winner-modal-info">
+          <span class="winner-modal-badge" id="winner-modal-badge">CODECRATZ '26 CHAMPIONS</span>
+          <h3 class="winner-modal-team" id="winner-modal-team">Team Name</h3>
+          <div class="winner-modal-college" id="winner-modal-college">College Name</div>
+          <div class="winner-modal-field">
+            <span class="field-lbl">Problem Statement Track:</span>
+            <span class="field-val" id="winner-modal-track">Problem Name</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Phone Copied -->
+  <div id="toast-notify" class="toast-notify" role="alert" aria-live="polite">
+    <span class="toast-icon">📋</span>
+    <span class="toast-msg">Phone number copied to clipboard!</span>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
