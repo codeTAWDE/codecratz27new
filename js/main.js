@@ -274,7 +274,7 @@
      03. HACKATHON COUNTDOWN TIMER
      ========================================================================== */
   function initCountdown() {
-    const targetDate = new Date('2027-01-16T11:00:00+05:30').getTime();
+    const targetDate = new Date('2026-11-30T11:00:00+05:30').getTime();
     const daysEl = document.getElementById('timer-days');
     const hoursEl = document.getElementById('timer-hours');
     const minsEl = document.getElementById('timer-mins');
@@ -742,3 +742,65 @@
   }
 
 })();
+
+
+
+
+
+
+
+
+
+// Prize Pool Count-Up Animation — Once Only
+document.addEventListener("DOMContentLoaded", () => {
+    const prizeCounter = document.querySelector(
+        ".pure-prize-card [data-count-up]"
+    );
+
+    if (!prizeCounter) return;
+
+    const target = Number(prizeCounter.dataset.countUp);
+    const duration = 3000;
+    const formatter = new Intl.NumberFormat("en-IN");
+
+    function animateCount() {
+        const startTime = performance.now();
+
+        function updateCount(currentTime) {
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const easedProgress = 1 - Math.pow(1 - progress, 3);
+            const currentValue = Math.floor(easedProgress * target);
+
+            prizeCounter.textContent = formatter.format(
+                progress === 1 ? target : currentValue
+            );
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCount);
+            }
+        }
+
+        requestAnimationFrame(updateCount);
+    }
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    animateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        observer.observe(prizeCounter);
+    } else {
+        animateCount();
+    }
+});

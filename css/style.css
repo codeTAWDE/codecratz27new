@@ -534,8 +534,8 @@ button {
 }
 
 .nav-logo-slot {
-  width: 56px;
-  height: 56px;
+  width: 75px;
+  height: 75px;
   background: #0D121B;
   border: 1px solid rgba(0, 240, 255, 0.3);
   border-radius: 12px;
@@ -2886,12 +2886,12 @@ button {
   font-size: clamp(3.2rem, 9.5vw, 7.5rem);
   font-weight: 900;
   letter-spacing: 0.08em;
-  background: linear-gradient(90deg, #00d9ff1b, #9d00ff9e);
+  background: linear-gradient(90deg, #00d9ff20, #9d00ff6b);
 background-clip: text;
 -webkit-background-clip: text;
 -webkit-text-fill-color: transparent;
   margin-bottom: 4.5rem;
-  text-shadow: 10px 10px 35px rgba(0, 238, 255, 0.432);
+  text-shadow: 8px 8px 35px rgba(0, 238, 255, 0.025);
   user-select: none;
 }
 
@@ -3811,8 +3811,8 @@ background-clip: text;
   }
 
   .nav-logo-slot {
-    width: 44px;
-    height: 44px;
+    width: 50px;
+    height: 50px;
     padding: 4px;
     border-radius: 8px;
   }
@@ -3848,7 +3848,9 @@ background-clip: text;
 
   .nav-list {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
+    display: flex;
     gap: 1.5rem;
   }
 

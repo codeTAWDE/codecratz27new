@@ -28,7 +28,7 @@
     canvas.height = height * dpr;
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     initNodes();
   }
 
@@ -67,13 +67,9 @@
 
   /* ── NEBULA BLOBS ── */
   const nebulas = [
-    { x: 0.15, y: 0.22, radius: 500, color: '0, 240, 255',  baseAlpha: 0.12, vx: 0.0003, vy: 0.0002, phase: 0 },
-    { x: 0.85, y: 0.38, radius: 540, color: '191, 0, 255',  baseAlpha: 0.10, vx: -0.0002, vy: 0.00025, phase: 2.1 },
-    { x: 0.50, y: 0.80, radius: 560, color: '0, 90, 255',   baseAlpha: 0.09, vx: 0.00025, vy: -0.0002, phase: 4.2 },
-    { x: 0.10, y: 0.72, radius: 400, color: '0, 255, 102',  baseAlpha: 0.07, vx: 0.0004, vy: -0.0003, phase: 1.5 },
-    { x: 0.78, y: 0.85, radius: 380, color: '255, 51, 102', baseAlpha: 0.06, vx: -0.0003, vy: 0.0002, phase: 3.0 }
-  ];
-
+    { x: 0.18, y: 0.25, radius: 420, color: '0, 170, 220', baseAlpha: 0.045, vx: 0.0002, vy: 0.0001, phase: 0 },
+    { x: 0.82, y: 0.72, radius: 450, color: '35, 90, 160', baseAlpha: 0.035, vx: -0.00015, vy: 0.0001, phase: 2.1 }
+];
   function drawNebulas() {
     for (let i = 0; i < nebulas.length; i++) {
       const neb = nebulas[i];
@@ -135,7 +131,9 @@
   let nodes = [];
 
   class CyberNode {
-    constructor() { this.reset(true); }
+    constructor() {
+      this.reset(true);
+    }
 
     reset(initial = false) {
       this.x = Math.random() * width;
@@ -148,11 +146,14 @@
       this.pulse = Math.random() * Math.PI * 2;
 
       const roll = Math.random();
-      if (roll < 0.42)      this.color = '0, 240, 255';     // Cyan
-      else if (roll < 0.68) this.color = '191, 0, 255';     // Purple
-      else if (roll < 0.84) this.color = '0, 255, 102';     // Green
-      else if (roll < 0.93) this.color = '255, 215, 0';     // Gold
-      else                  this.color = '255, 51, 102';    // Pink
+
+      if (roll < 0.60) {
+        this.color = '0, 190, 230';
+      } else if (roll < 0.85) {
+        this.color = '65, 115, 175';
+      } else {
+        this.color = '180, 200, 220';
+      }
     }
 
     update() {
@@ -181,8 +182,8 @@
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${this.color}, ${Math.max(0.1, alpha)})`;
-      ctx.shadowColor = `rgba(${this.color}, 0.85)`;
-      ctx.shadowBlur = 9;
+      ctx.shadowColor = `rgba(${this.color}, 0.55)`;
+      ctx.shadowBlur = 6;
       ctx.fill();
       ctx.shadowBlur = 0;
     }
@@ -190,22 +191,26 @@
 
   function initNodes() {
     nodes = [];
+
     const count = width < 768
-      ? Math.max(35, Math.floor((width * height) / 20000))
-      : Math.min(120, Math.max(75, Math.floor((width * height) / 14000)));
-    for (let i = 0; i < count; i++) nodes.push(new CyberNode());
+      ? Math.max(15, Math.floor((width * height) / 35000))
+      : Math.min(65, Math.max(35, Math.floor((width * height) / 22000)));
+
+        for (let i = 0; i < count; i++) {
+      nodes.push(new CyberNode());
+    }
   }
 
   /* ── FILAMENTS ── */
   function drawFilaments() {
-    const maxDist = width < 768 ? 80 : 115;
+    const maxDist = width < 768 ? 65 : 90;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const dx = nodes[i].x - nodes[j].x;
         const dy = nodes[i].y - nodes[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < maxDist) {
-          const alpha = (1 - dist / maxDist) * 0.13;
+          const alpha = (1 - dist / maxDist) * 0.055;
           ctx.beginPath();
           ctx.moveTo(nodes[i].x, nodes[i].y);
           ctx.lineTo(nodes[j].x, nodes[j].y);
