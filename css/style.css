@@ -504,7 +504,7 @@ button {
   left: 0;
   width: 100%;
   height: var(--header-height);
-  background: #0A0D14;
+  background: #0e0707ee;
   border-bottom: 1px solid rgba(0, 240, 255, 0.22);
   z-index: 99999;
   display: flex;
@@ -2644,6 +2644,7 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
+  align-items: start;
 }
 
 .council-card {
@@ -2655,13 +2656,23 @@ button {
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  outline: none;
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.council-card:hover {
+.council-card:hover,
+.council-card.is-active,
+.council-card:focus-within {
   transform: translateY(-8px);
   border-color: rgba(0, 240, 255, 0.45);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 240, 255, 0.2);
+  animation-play-state: paused;
+}
+
+.council-card:focus-visible {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
 }
 
 .float-anim-1 { animation: floatCard 6s ease-in-out infinite alternate; }
@@ -2673,7 +2684,7 @@ button {
   100% { transform: translateY(-6px); }
 }
 
-/* Rectangular photo filling top */
+/* Rectangular photo filling top — preserved without distortion or zooming */
 .council-photo-wrap {
   width: 100%;
   height: 280px;
@@ -2686,16 +2697,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.council-card:hover .council-rect-img {
-  transform: scale(1.06);
 }
 
 /* Centered card body */
 .council-info-body {
-  padding: 1.75rem 1.5rem;
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2717,20 +2723,48 @@ button {
   font-size: 0.9rem;
   color: var(--neon-cyan);
   font-weight: 600;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
   line-height: 1.4;
   min-height: 2.8em;
 }
 
-/* Stack: Phone, Real Email, Duo Social Buttons */
+/* Contact Links Stack: Initially hidden, reveals smoothly on hover / tap / focus */
 .member-contacts-stack {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  margin-top: auto;
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  overflow: hidden;
+  margin-top: 0;
+  pointer-events: none;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s ease,
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              margin-top 0.4s ease,
+              visibility 0.35s;
 }
 
+/* Reveal interaction state (Desktop hover, mobile/tablet active tap, keyboard focus) */
+.council-card:hover .member-contacts-stack,
+.council-card.is-active .member-contacts-stack,
+.council-card:focus-within .member-contacts-stack {
+  max-height: 240px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  margin-top: 1.25rem;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-contacts-stack {
+    transition: none !important;
+  }
+}
 .contact-full-btn {
   width: 100%;
   display: flex;
@@ -3846,16 +3880,27 @@ background-clip: text;
     transform: translateY(0);
   }
 
-  .nav-list {
+    .nav-list {
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    display: flex;
+    justify-content: center;
     gap: 1.5rem;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .nav-list li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    text-align: center;
   }
 
   .nav-link {
     font-size: 1.2rem;
+    text-align: center;
   }
 
   .hero-cards-grid {
@@ -3975,7 +4020,19 @@ background-clip: text;
     white-space: nowrap;
   }
 
-  /* Glimpse flanks on small mobile */
+  
+
+
+
+
+
+
+
+
+
+
+
+    /* Glimpse flanks on small mobile */
   .glimpse-flank {
     width: 46%;
     height: 220px;
@@ -3983,5 +4040,18 @@ background-clip: text;
 
   .stream-item {
     height: 100px;
+  }
+
+  /* Contact section: full photograph visibility on mobile without cropping */
+  .council-photo-wrap {
+    height: 380px;
+    height: auto;
+    aspect-ratio: 6 / 7;
+    max-height: 420px;
+  }
+
+  .council-rect-img {
+    object-fit: cover;
+    object-position: top center;
   }
 }

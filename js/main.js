@@ -705,7 +705,7 @@
       }, 2500);
     }
 
-    copyBtns.forEach((btn) => {
+        copyBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const phone = btn.getAttribute('data-phone');
@@ -727,6 +727,67 @@
         );
       });
     });
+
+    // Touch, Click & Keyboard Interaction for Council Cards
+    const councilCards = document.querySelectorAll('.council-card');
+
+    councilCards.forEach((card) => {
+      // Ensure accessibility attributes
+      if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
+      if (!card.hasAttribute('role')) card.setAttribute('role', 'region');
+      const memberName = card.querySelector('.member-name')?.textContent?.trim() || 'Council Member';
+      if (!card.hasAttribute('aria-label')) card.setAttribute('aria-label', `${memberName} contact card`);
+      card.setAttribute('aria-expanded', 'false');
+
+      // Tap / Click Interaction: toggle on touch/click without blocking button clicks
+      card.addEventListener('click', (e) => {
+        // If clicking an active contact action (phone, email, social), let it execute naturally
+        if (e.target.closest('.contact-full-btn') || e.target.closest('.social-duo-btn')) {
+          return;
+        }
+
+        const isCurrentlyActive = card.classList.contains('is-active');
+
+        // Close all other open cards
+        councilCards.forEach((otherCard) => {
+          if (otherCard !== card) {
+            otherCard.classList.remove('is-active');
+            otherCard.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        // Toggle current card
+        if (isCurrentlyActive) {
+          card.classList.remove('is-active');
+          card.setAttribute('aria-expanded', 'false');
+        } else {
+          card.classList.add('is-active');
+          card.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      // Keyboard support: Enter / Space toggles card
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target === card) {
+            e.preventDefault();
+            card.click();
+          }
+        }
+      });
+    });
+
+    // Close cards when tapping/clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.council-card')) {
+        councilCards.forEach((card) => {
+          card.classList.remove('is-active');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // FAQ Accordion
 
     // FAQ Accordion
     const faqItems = document.querySelectorAll('.faq-item');

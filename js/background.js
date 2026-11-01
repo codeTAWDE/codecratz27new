@@ -100,7 +100,7 @@
 
     ctx.save();
     ctx.strokeStyle = `rgba(0, 240, 255, ${gridAlpha})`;
-    ctx.lineWidth = 0.6;
+    ctx.lineWidth = 0.001;
 
     // Vertical perspective lines
     for (let i = 0; i <= numV; i++) {
