@@ -230,7 +230,7 @@
   function drawScanLine() {
     if (!scanActive) {
       scanTimer += 0.016;
-      if (scanTimer > 7) { // fire every ~7 seconds
+      if (scanTimer > 20) { // fire every ~7 seconds
         scanActive = true;
         scanY = -20;
         scanTimer = 0;

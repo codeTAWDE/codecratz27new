@@ -821,7 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!prizeCounter) return;
 
     const target = Number(prizeCounter.dataset.countUp);
-    const duration = 3000;
+    const duration = 2500;
     const formatter = new Intl.NumberFormat("en-IN");
 
     function animateCount() {

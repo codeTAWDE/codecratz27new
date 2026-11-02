@@ -1972,21 +1972,24 @@ button {
    06. PREVIOUS WINNERS (Point 4: Full Bleed Marquee Stretches Horizontally Till The End)
    ========================================================================== */
 .winners-section {
-  overflow: hidden;
+  overflow: visible;
 }
+
 
 .winners-fullbleed-viewport {
   width: 100vw;
+  max-width: none;
   position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
+  left: auto;
+  right: auto;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
   overflow: hidden;
   padding: 1.5rem 0;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+
 
 .winners-marquee-track {
   display: flex;
@@ -4067,5 +4070,24 @@ background-clip: text;
   .council-rect-img {
     object-fit: cover;
     object-position: top center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Reduce college description font size on mobile only */
+@media (max-width: 768px) {
+  .pure-college-card .big-paragraph {
+    font-size: 0.82rem;
+    line-height: 1.65;
   }
 }
