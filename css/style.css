@@ -4080,7 +4080,7 @@ background-clip: text;
 
 
 
-
+/* Claude change1 */
 
 
 
@@ -4089,5 +4089,1359 @@ background-clip: text;
   .pure-college-card .big-paragraph {
     font-size: 0.82rem;
     line-height: 1.65;
+  }
+}
+
+/* ==========================================================================
+   RIPPLE PORTAL WIPE — scoped to #contact people cards only (.rp-*)
+   Appended interaction layer. Does not edit existing council-card rules.
+   ========================================================================== */
+#contact {
+  --rp-duration: 650ms;
+  --rp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rp-glow: 0 0 24px rgba(0, 240, 255, 0.7);
+  --rp-gradient: linear-gradient(135deg, #00F0FF 0%, #BF00FF 48%, #FF3366 100%);
+  --rp-stagger-y: 12px;
+}
+
+#contact .council-card.rp-ready {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#contact .council-card.rp-ready:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+}
+
+/* Keep the original stacked contacts in default/hover while overlay is active */
+#contact .council-card.rp-ready:hover .member-contacts-stack,
+#contact .council-card.rp-ready.is-active .member-contacts-stack,
+#contact .council-card.rp-ready:focus-within .member-contacts-stack {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  margin-top: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(14px) !important;
+}
+
+#contact .rp-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+#contact .rp-wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+  -webkit-clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+  transition: clip-path var(--rp-duration) var(--rp-ease),
+              -webkit-clip-path var(--rp-duration) var(--rp-ease);
+}
+
+#contact .council-card.rp-open .rp-wipe {
+  clip-path: circle(var(--rp-r, 140%) at var(--rp-x, 50%) var(--rp-y, 50%));
+  -webkit-clip-path: circle(var(--rp-r, 140%) at var(--rp-x, 50%) var(--rp-y, 50%));
+}
+
+#contact .rp-wipe-a {
+  background: var(--rp-gradient);
+  z-index: 1;
+}
+
+#contact .rp-panel {
+  z-index: 2;
+  background:
+    linear-gradient(165deg, rgba(0, 240, 255, 0.2) 0%, rgba(191, 0, 255, 0.12) 38%, rgba(8, 9, 12, 0.2) 100%),
+    rgba(9, 12, 20, 0.94);
+  transition-delay: 0ms;
+}
+
+#contact .council-card.rp-open .rp-panel {
+  transition-delay: 80ms;
+  pointer-events: auto;
+}
+
+#contact .council-card.rp-closing .rp-wipe {
+  transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #contact .rp-wipe-a {
+    box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.28), var(--rp-glow);
+  }
+
+  #contact .rp-panel {
+    backdrop-filter: blur(16px) saturate(1.15);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  }
+}
+
+#contact .rp-panel-scroll {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.8vw, 0.85rem);
+  padding:
+    max(0.7rem, env(safe-area-inset-top, 0px))
+    max(0.75rem, env(safe-area-inset-right, 0px))
+    max(0.7rem, env(safe-area-inset-bottom, 0px))
+    max(0.75rem, env(safe-area-inset-left, 0px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+#contact .rp-stagger {
+  opacity: 0;
+  transform: translateY(var(--rp-stagger-y, 12px));
+  transition: opacity 280ms var(--rp-ease), transform 280ms var(--rp-ease);
+  transition-delay: 0ms;
+}
+
+#contact .council-card.rp-content-in .rp-stagger {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#contact .council-card.rp-content-in .rp-stagger:nth-child(1) { transition-delay: 80ms; }
+#contact .council-card.rp-content-in .rp-stagger:nth-child(2) { transition-delay: 150ms; }
+#contact .council-card.rp-content-in .rp-stagger:nth-child(3) { transition-delay: 220ms; }
+#contact .council-card.rp-content-in .rp-stagger:nth-child(4) { transition-delay: 290ms; }
+
+#contact .council-card.rp-closing .rp-stagger {
+  opacity: 0;
+  transform: translateY(6px);
+  transition-duration: 150ms;
+  transition-delay: 0ms !important;
+}
+
+#contact .rp-identity {
+  text-align: center;
+  margin-bottom: 0.15rem;
+}
+
+#contact .rp-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 4.2vw, 1.4rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+#contact .rp-role {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 3vw, 0.92rem);
+  font-weight: 600;
+  color: var(--neon-cyan);
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+#contact .rp-line svg {
+  flex-shrink: 0;
+}
+
+#contact .rp-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 26, 40, 0.72);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 2.8vw, 0.85rem);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+#contact .rp-line:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+#contact .rp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.15rem;
+}
+
+#contact .rp-icon-btn {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 26, 40, 0.85);
+  color: #fff;
+  text-decoration: none;
+}
+
+#contact .rp-icon-btn:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+#contact .council-card.rp-content-in .rp-icon-btn {
+  animation: rp-spring-pop 0.48s var(--rp-ease) both;
+}
+
+#contact .council-card.rp-content-in .rp-icon-btn:nth-child(1) { animation-delay: 280ms; }
+#contact .council-card.rp-content-in .rp-icon-btn:nth-child(2) { animation-delay: 320ms; }
+#contact .council-card.rp-content-in .rp-icon-btn:nth-child(3) { animation-delay: 360ms; }
+#contact .council-card.rp-content-in .rp-icon-btn:nth-child(4) { animation-delay: 400ms; }
+
+#contact .rp-icon-btn.rp-pressed::after {
+  content: '';
+  position: absolute;
+  left: var(--rp-ix, 50%);
+  top: var(--rp-iy, 50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.55);
+  transform: translate(-50%, -50%) scale(0);
+  animation: rp-icon-ripple 420ms var(--rp-ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes rp-spring-pop {
+  0% { transform: scale(0.72); opacity: 0.4; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rp-icon-ripple {
+  to { transform: translate(-50%, -50%) scale(12); opacity: 0; }
+}
+
+#contact .rp-hint {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 8;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #041016;
+  background: var(--rp-gradient);
+  pointer-events: none;
+  animation: rp-hint-pulse 1.6s var(--rp-ease) infinite;
+}
+
+#contact .rp-tap-pulse {
+  position: absolute;
+  left: var(--rp-x, 50%);
+  top: var(--rp-y, 50%);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.9);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+#contact .council-card.rp-pulse .rp-tap-pulse {
+  animation: rp-tap-pulse-anim 420ms var(--rp-ease);
+}
+
+@keyframes rp-hint-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes rp-tap-pulse-anim {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(6); opacity: 0; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #contact .council-card.rp-ready .rp-hint {
+    display: flex;
+  }
+
+  #contact .council-card.rp-open .rp-hint,
+  #contact .council-card.rp-closing .rp-hint {
+    display: none;
+  }
+
+  #contact .rp-wipe-a {
+    box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.18);
+  }
+
+  #contact .rp-panel {
+    background:
+      linear-gradient(165deg, rgba(0, 240, 255, 0.16) 0%, rgba(191, 0, 255, 0.1) 40%, transparent 100%),
+      rgba(8, 12, 20, 0.96);
+  }
+}
+
+@media (max-width: 412px) {
+  #contact {
+    --rp-stagger-y: 8px;
+  }
+
+  #contact .rp-panel-scroll {
+    gap: clamp(0.28rem, 2.4vw, 0.55rem);
+    justify-content: flex-start;
+    padding-top: max(0.55rem, env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  #contact .rp-panel-scroll {
+    gap: 0.28rem;
+  }
+
+  #contact .rp-line {
+    padding: 0.35rem 0.45rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #contact {
+    --rp-stagger-y: 6px;
+  }
+
+  #contact .rp-panel-scroll {
+    gap: 0.28rem;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact {
+    --rp-duration: 200ms;
+  }
+
+  #contact .rp-wipe {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  #contact .council-card.rp-open .rp-wipe {
+    opacity: 1;
+  }
+
+  #contact .rp-stagger,
+  #contact .council-card.rp-content-in .rp-stagger,
+  #contact .council-card.rp-closing .rp-stagger {
+    transform: none;
+    transition: opacity 200ms ease;
+    transition-delay: 0ms !important;
+  }
+
+  #contact .rp-hint,
+  #contact .council-card.rp-pulse .rp-tap-pulse,
+  #contact .council-card.rp-content-in .rp-icon-btn {
+    animation: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Contact — Ripple Portal Wipe ===== */
+#contact{
+  --rp-dur: 650ms;
+  --rp-close-dur: 450ms;
+  --rp-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---- card shell (applies only after JS adds .rp-card) ---- */
+#contact .council-card.rp-card{
+  position: relative !important;
+  display: block !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 6 / 7;
+  aspect-ratio: var(--rp-ratio, 6 / 7);
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#contact .rp-card .card-glow-edge{ display: none !important; }
+
+/* ---- photo: fills the card, never scales ---- */
+#contact .rp-card .council-photo-wrap{
+  position: absolute !important; inset: 0 !important; z-index: 0 !important;
+  width: 100% !important; height: 100% !important;
+  margin: 0 !important; padding: 0 !important; max-height: none !important;
+  aspect-ratio: auto !important; border-radius: 0 !important;
+  overflow: hidden !important; transform: none !important; transition: none !important;
+}
+#contact .rp-card .council-rect-img{
+  display: block !important; width: 100% !important; height: 100% !important; max-width: none !important;
+  object-fit: cover !important;
+  transform: none !important; filter: none !important; transition: none !important;
+}
+
+/* ---- default state: name + role overlaid on the photo ---- */
+#contact .rp-card .council-info-body{
+  position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
+  z-index: 2 !important; width: auto !important; height: auto !important; max-height: none !important;
+  margin: 0 !important; padding: 46px 12px 14px !important;
+  background: linear-gradient(to top, rgba(5,8,16,.94), rgba(5,8,16,.6) 55%, transparent) !important;
+  border: 0 !important; box-shadow: none !important; transform: none !important;
+  display: block !important; opacity: 1 !important; visibility: visible !important;
+  pointer-events: none;
+}
+#contact .rp-card .member-name{
+  margin: 0 !important; color: #fff !important; line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0,0,0,.65);
+}
+#contact .rp-card .member-role{
+  margin: 4px 0 0 !important;
+  color: hsl(var(--rp-hue, 190) 100% 72%) !important;
+}
+
+/* ---- tap hint (touch devices only) ---- */
+#contact .rp-card .rp-hint{
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: none; place-items: center;
+  font-size: 18px; line-height: 1; color: #fff; pointer-events: none;
+  background: hsl(var(--rp-hue, 190) 100% 50% / .85);
+  animation: rp-pulse 1.8s ease-out infinite;
+  transition: opacity .2s;
+}
+@media (hover: none) and (pointer: coarse){ #contact .rp-card .rp-hint{ display: grid; } }
+#contact .rp-card.is-open .rp-hint{ opacity: 0; }
+@keyframes rp-pulse{
+  0%   { box-shadow: 0 0 0 0 hsl(var(--rp-hue, 190) 100% 60% / .55); }
+  100% { box-shadow: 0 0 0 14px hsl(var(--rp-hue, 190) 100% 60% / 0); }
+}
+
+/* ---- keyboard / screen-reader toggle ---- */
+#contact .rp-card .rp-toggle{ all: unset; position: absolute; inset: 0; z-index: 4; cursor: pointer; }
+#contact .rp-card .rp-toggle:focus-visible{
+  outline: 2px solid hsl(var(--rp-hue, 190) 100% 65%); outline-offset: -4px;
+}
+
+/* ---- the ripple portal: two circles growing from the pointer ---- */
+#contact .rp-card .rp-wipe{
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  -webkit-clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+          clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+  transition: clip-path var(--rp-close-dur) var(--rp-ease),
+              -webkit-clip-path var(--rp-close-dur) var(--rp-ease);
+}
+#contact .rp-card .rp-wipe-a{      /* glowing liquid rim */
+  background: linear-gradient(135deg,
+    hsl(var(--rp-hue, 190) 100% 58%),
+    hsl(calc(var(--rp-hue, 190) + 70) 100% 60%));
+}
+#contact .rp-card .rp-wipe-b{      /* dark glass panel */
+  background:
+    radial-gradient(circle at 100% 0%, hsl(var(--rp-hue, 190) 100% 50% / .35), transparent 55%),
+    linear-gradient(160deg, hsl(var(--rp-hue, 190) 55% 11% / .97), hsl(calc(var(--rp-hue, 190) + 60) 55% 7% / .98));
+}
+#contact .rp-card.is-open .rp-wipe{
+  -webkit-clip-path: circle(var(--rp-r, 150%) at var(--rp-x, 50%) var(--rp-y, 50%));
+          clip-path: circle(var(--rp-r, 150%) at var(--rp-x, 50%) var(--rp-y, 50%));
+  transition-duration: var(--rp-dur);
+}
+#contact .rp-card.is-open .rp-wipe-b{ transition-delay: 90ms; }
+#contact .rp-card:not(.is-open) .rp-wipe-a{ transition-delay: 90ms; }
+#contact .rp-card.rp-noanim .rp-wipe{ transition: none !important; }
+
+/* ---- contact panel ---- */
+#contact .rp-card .rp-panel{
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px; padding: clamp(12px, 6%, 22px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  visibility: hidden; pointer-events: none;
+  color: #fff; text-align: center;
+  container-type: inline-size;
+  transition: visibility 0s linear var(--rp-close-dur);
+}
+#contact .rp-card .rp-panel > :first-child{ margin-top: auto; }
+#contact .rp-card .rp-panel > :last-child{ margin-bottom: auto; }
+#contact .rp-card.is-open .rp-panel{ visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+#contact .rp-card .rp-item{ width: 100%; opacity: 0; transform: translateY(14px); transition: opacity .15s ease, transform .15s ease; }
+#contact .rp-card.is-open .rp-item{
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--rp-ease) calc(280ms + var(--i, 0) * 70ms),
+              transform .6s var(--rp-ease) calc(280ms + var(--i, 0) * 70ms);
+}
+
+#contact .rp-card .rp-p-name{
+  font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  font-size: 19px; font-size: clamp(16px, 8cqw, 22px);
+}
+#contact .rp-card .rp-p-role{
+  margin-top: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+  font-size: 11px; font-size: clamp(10px, 4cqw, 12px);
+  color: hsl(var(--rp-hue, 190) 100% 75%);
+}
+
+/* your existing phone button + email link, restyled inside the panel */
+#contact .rp-card .rp-panel .contact-full-btn{
+  all: unset !important;
+  box-sizing: border-box !important; position: relative !important; overflow: hidden !important;
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  width: 100% !important; min-height: 44px !important; padding: 10px 12px !important;
+  border-radius: 12px !important; cursor: pointer !important; color: #fff !important;
+  background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  text-align: left !important; line-height: 1.3 !important; overflow-wrap: anywhere !important;
+  font-size: 13px !important; font-size: clamp(11.5px, 4.6cqw, 14px) !important;
+  transition: background .25s ease, border-color .25s ease !important;
+}
+#contact .rp-card .rp-panel .c-icon{ flex: 0 0 auto !important; }
+#contact .rp-card .rp-panel .c-val{ min-width: 0 !important; flex: 1 1 auto !important; }
+
+/* your existing LinkedIn + Instagram buttons */
+#contact .rp-card .rp-panel .social-actions-duo{
+  display: grid !important; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)) !important;
+  gap: 8px !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
+}
+#contact .rp-card .rp-panel .social-duo-btn{
+  all: unset !important;
+  box-sizing: border-box !important; position: relative !important; overflow: hidden !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+  min-height: 44px !important; min-width: 44px !important; padding: 8px !important;
+  border-radius: 12px !important; cursor: pointer !important; color: #fff !important;
+  font-size: 12px !important; font-weight: 600 !important;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), filter .2s !important;
+}
+#contact .rp-card .rp-panel .social-duo-btn.linkedin{ background: #0a66c2 !important; }
+#contact .rp-card .rp-panel .social-duo-btn.instagram{ background: linear-gradient(45deg, #f09433, #dc2743, #bc1888) !important; }
+#contact .rp-card .rp-panel .social-duo-btn svg{ flex: 0 0 auto !important; width: 16px !important; height: 16px !important; }
+#contact .rp-card .rp-panel .social-duo-btn:active{ transform: scale(.92) !important; }
+#contact .rp-card .rp-panel .contact-full-btn:focus-visible,
+#contact .rp-card .rp-panel .social-duo-btn:focus-visible{ outline: 2px solid #fff !important; outline-offset: 2px !important; }
+
+/* very narrow cards (e.g. 2 columns on small phones): icons only for socials */
+@container (max-width: 220px){
+  #contact .rp-card .rp-panel .social-duo-btn span{ display: none !important; }
+  #contact .rp-card .rp-panel .contact-full-btn{ padding: 8px !important; }
+  #contact .rp-card .rp-panel .c-icon{ display: none !important; }
+}
+
+/* ripple on press */
+#contact .rp-card .rp-ripple{
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgba(255,255,255,.5); pointer-events: none; animation: rp-rip .6s ease-out forwards;
+}
+@keyframes rp-rip{ to{ transform: scale(26); opacity: 0; } }
+
+/* desktop-only hover polish (never sticks on touch) */
+@media (hover: hover) and (pointer: fine){
+  #contact .rp-card .rp-panel .contact-full-btn:hover{ background: rgba(255,255,255,.16) !important; border-color: hsl(var(--rp-hue, 190) 100% 65% / .7) !important; }
+  #contact .rp-card .rp-panel .social-duo-btn:hover{ transform: translateY(-3px) scale(1.05) !important; filter: brightness(1.15); }
+  #contact .rp-card.is-open{ box-shadow: 0 14px 40px -10px hsl(var(--rp-hue, 190) 100% 55% / .6); }
+}
+
+/* toast */
+.rp-toast{
+  position: fixed; left: 50%; bottom: 24px; z-index: 99999;
+  transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  padding: 12px 18px; border-radius: 999px; font-size: 14px; color: #fff;
+  background: rgba(10,14,26,.95); border: 1px solid rgba(0,229,255,.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.rp-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+/* reduced motion: plain fade instead of the wipe */
+@media (prefers-reduced-motion: reduce){
+  #contact .rp-card .rp-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 0; transition: opacity .2s linear 0s !important; }
+  #contact .rp-card.is-open .rp-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 1; }
+  #contact .rp-card .rp-item{ transform: none !important; transition: opacity .2s linear 0s !important; }
+  #contact .rp-card .rp-hint{ animation: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Claude change2 */
+
+
+/* ===== Contact — Ripple Portal Wipe (v2) ===== */
+#contact{
+  --rp-dur: 650ms;
+  --rp-close-dur: 450ms;
+  --rp-ease: cubic-bezier(.22, 1, .36, 1);
+  --rp-photo-ratio: 3 / 4;   /* photo shape (width / height). 5 / 7 = taller, 4 / 5 = shorter */
+}
+@media (max-width: 600px){
+  #contact{ --rp-photo-ratio: 4 / 5; }
+}
+
+/* ---- card shell (applies only after JS adds .rp-card) ---- */
+#contact .council-card.rp-card{
+  position: relative !important;
+  display: block !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#contact .rp-card .card-glow-edge{ display: none !important; }
+
+/* ---- photo: full width, taller, never scales on hover ---- */
+#contact .rp-card .council-photo-wrap{
+  position: relative !important;
+  width: 100% !important; height: auto !important;
+  min-height: 0 !important; max-height: none !important;
+  aspect-ratio: 3 / 4 !important;
+  aspect-ratio: var(--rp-photo-ratio, 3 / 4) !important;
+  margin: 0 !important; padding: 0 !important;
+  border-radius: 0 !important; overflow: hidden !important;
+  transform: none !important; transition: none !important;
+}
+#contact .rp-card .council-rect-img{
+  position: absolute !important; inset: 0 !important;
+  display: block !important;
+  width: 100% !important; height: 100% !important; max-width: none !important;
+  object-fit: cover !important; object-position: center top !important;
+  transform: none !important; filter: none !important; transition: none !important;
+}
+
+/* ---- default state: name + post BELOW the photo, compact ---- */
+#contact .rp-card .council-info-body{
+  position: static !important;
+  width: auto !important; height: auto !important;
+  min-height: 0 !important; max-height: none !important;
+  margin: 0 !important; padding: 10px 10px 12px !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  transform: none !important; overflow: visible !important;
+  display: block !important; opacity: 1 !important; visibility: visible !important;
+}
+#contact .rp-card .member-name{
+  margin: 0 !important; line-height: 1.25 !important;
+  font-size: 15px !important;
+  font-size: clamp(14px, 1.1vw + 9px, 17px) !important;
+}
+#contact .rp-card .member-role{
+  margin: 2px 0 0 !important; line-height: 1.3 !important;
+  font-size: 11px !important;
+  font-size: clamp(10.5px, .5vw + 8px, 12.5px) !important;
+}
+
+/* ---- keyboard / screen-reader toggle (covers the card, sits under the panel) ---- */
+#contact .rp-card .rp-toggle{ all: unset; position: absolute; inset: 0; z-index: 4; cursor: pointer; }
+#contact .rp-card .rp-toggle:focus-visible{
+  outline: 2px solid hsl(var(--rp-hue, 190) 90% 65%); outline-offset: -4px;
+}
+
+/* ---- the ripple portal: two circles growing from the pointer ---- */
+#contact .rp-card .rp-wipe{
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  -webkit-clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+          clip-path: circle(0px at var(--rp-x, 50%) var(--rp-y, 50%));
+  transition: clip-path var(--rp-close-dur) var(--rp-ease),
+              -webkit-clip-path var(--rp-close-dur) var(--rp-ease);
+}
+#contact .rp-card .rp-wipe-a{      /* glowing liquid rim (cyan to blue) */
+  background: linear-gradient(135deg,
+    hsl(var(--rp-hue, 190) 90% 52%),
+    hsl(calc(var(--rp-hue, 190) + 20) 90% 56%));
+}
+#contact .rp-card .rp-wipe-b{      /* dark glass panel */
+  background:
+    radial-gradient(circle at 100% 0%, hsl(var(--rp-hue, 190) 90% 50% / .28), transparent 55%),
+    linear-gradient(160deg, hsl(var(--rp-hue, 190) 45% 12% / .97), hsl(calc(var(--rp-hue, 190) + 15) 45% 7% / .98));
+}
+#contact .rp-card.is-open .rp-wipe{
+  -webkit-clip-path: circle(var(--rp-r, 150%) at var(--rp-x, 50%) var(--rp-y, 50%));
+          clip-path: circle(var(--rp-r, 150%) at var(--rp-x, 50%) var(--rp-y, 50%));
+  transition-duration: var(--rp-dur);
+}
+#contact .rp-card.is-open .rp-wipe-b{ transition-delay: 90ms; }
+#contact .rp-card:not(.is-open) .rp-wipe-a{ transition-delay: 90ms; }
+#contact .rp-card.rp-noanim .rp-wipe{ transition: none !important; }
+
+/* ---- contact panel ---- */
+#contact .rp-card .rp-panel{
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px; padding: clamp(12px, 6%, 22px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  visibility: hidden; pointer-events: none;
+  color: #fff; text-align: center;
+  container-type: inline-size;
+  transition: visibility 0s linear var(--rp-close-dur);
+}
+#contact .rp-card .rp-panel > :first-child{ margin-top: auto; }
+#contact .rp-card .rp-panel > :last-child{ margin-bottom: auto; }
+#contact .rp-card.is-open .rp-panel{ visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+#contact .rp-card .rp-item{ width: 100%; opacity: 0; transform: translateY(14px); transition: opacity .15s ease, transform .15s ease; }
+#contact .rp-card.is-open .rp-item{
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--rp-ease) calc(280ms + var(--i, 0) * 70ms),
+              transform .6s var(--rp-ease) calc(280ms + var(--i, 0) * 70ms);
+}
+
+#contact .rp-card .rp-p-name{
+  font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  font-size: 19px; font-size: clamp(16px, 8cqw, 22px);
+}
+#contact .rp-card .rp-p-role{
+  margin-top: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+  font-size: 11px; font-size: clamp(10px, 4cqw, 12px);
+  color: hsl(var(--rp-hue, 190) 90% 72%);
+}
+
+/* your existing phone button + email link, restyled inside the panel */
+#contact .rp-card .rp-panel .contact-full-btn{
+  all: unset !important;
+  box-sizing: border-box !important; position: relative !important; overflow: hidden !important;
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  width: 100% !important; min-height: 44px !important; padding: 10px 12px !important;
+  border-radius: 12px !important; cursor: pointer !important; color: #fff !important;
+  background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  text-align: left !important; line-height: 1.3 !important; overflow-wrap: anywhere !important;
+  font-size: 13px !important; font-size: clamp(11.5px, 4.6cqw, 14px) !important;
+  transition: background .25s ease, border-color .25s ease !important;
+}
+#contact .rp-card .rp-panel .c-icon{ flex: 0 0 auto !important; }
+#contact .rp-card .rp-panel .c-val{ min-width: 0 !important; flex: 1 1 auto !important; }
+
+/* your existing LinkedIn + Instagram buttons (neutral glass, cyan icon) */
+#contact .rp-card .rp-panel .social-actions-duo{
+  display: grid !important; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)) !important;
+  gap: 8px !important; width: 100% !important; margin: 0 !important; padding: 0 !important;
+}
+#contact .rp-card .rp-panel .social-duo-btn{
+  all: unset !important;
+  box-sizing: border-box !important; position: relative !important; overflow: hidden !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+  min-height: 44px !important; min-width: 44px !important; padding: 8px !important;
+  border-radius: 12px !important; cursor: pointer !important; color: #fff !important;
+  background: rgba(255,255,255,.09) !important; border: 1px solid rgba(255,255,255,.18) !important;
+  font-size: 12px !important; font-weight: 600 !important;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .25s ease, border-color .25s ease !important;
+}
+#contact .rp-card .rp-panel .social-duo-btn svg{
+  flex: 0 0 auto !important; width: 16px !important; height: 16px !important;
+  color: hsl(var(--rp-hue, 190) 90% 70%) !important;
+}
+#contact .rp-card .rp-panel .social-duo-btn:active{ transform: scale(.94) !important; }
+#contact .rp-card .rp-panel .contact-full-btn:focus-visible,
+#contact .rp-card .rp-panel .social-duo-btn:focus-visible{ outline: 2px solid #fff !important; outline-offset: 2px !important; }
+
+/* very narrow cards (e.g. 2 columns on small phones) */
+@container (max-width: 220px){
+  #contact .rp-card .rp-panel .social-duo-btn span{ display: none !important; }
+  #contact .rp-card .rp-panel .contact-full-btn{ padding: 8px !important; }
+  #contact .rp-card .rp-panel .c-icon{ display: none !important; }
+}
+
+/* ripple on press */
+#contact .rp-card .rp-ripple{
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgba(255,255,255,.5); pointer-events: none; animation: rp-rip .6s ease-out forwards;
+}
+@keyframes rp-rip{ to{ transform: scale(26); opacity: 0; } }
+
+/* desktop-only hover polish (never sticks on touch) */
+@media (hover: hover) and (pointer: fine){
+  #contact .rp-card .rp-panel .contact-full-btn:hover,
+  #contact .rp-card .rp-panel .social-duo-btn:hover{
+    background: rgba(255,255,255,.16) !important;
+    border-color: hsl(var(--rp-hue, 190) 90% 65% / .7) !important;
+  }
+  #contact .rp-card .rp-panel .social-duo-btn:hover{ transform: translateY(-3px) !important; }
+  #contact .rp-card.is-open{ box-shadow: 0 14px 40px -10px hsl(var(--rp-hue, 190) 90% 55% / .5); }
+}
+
+/* toast */
+.rp-toast{
+  position: fixed; left: 50%; bottom: 24px; z-index: 99999;
+  transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  padding: 12px 18px; border-radius: 999px; font-size: 14px; color: #fff;
+  background: rgba(10,14,26,.95); border: 1px solid rgba(0,200,255,.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.rp-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+/* reduced motion: plain fade instead of the wipe */
+@media (prefers-reduced-motion: reduce){
+  #contact .rp-card .rp-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 0; transition: opacity .2s linear 0s !important; }
+  #contact .rp-card.is-open .rp-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 1; }
+  #contact .rp-card .rp-item{ transform: none !important; transition: opacity .2s linear 0s !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Claude change3 */
+
+
+
+/* ===== Contact — Ripple Portal Wipe (v3) ===== */
+#contact{
+  --cpw-dur: 650ms;
+  --cpw-close-dur: 450ms;
+  --cpw-ease: cubic-bezier(.22, 1, .36, 1);
+  --cpw-photo-ratio: 5 / 7;               /* photo shape (width / height): 2 / 3 = even taller, 3 / 4 = a bit shorter */
+  --cpw-gap: clamp(16px, 1.8vw, 28px);    /* space between cards on desktop */
+  --cpw-grid-max: 1360px;                 /* how wide the 4-card row may grow on desktop */
+}
+@media (max-width: 999px){ #contact{ --cpw-photo-ratio: 3 / 4; } }
+@media (max-width: 600px){ #contact{ --cpw-photo-ratio: 4 / 5; } }
+
+/* leftovers from older versions: never show */
+#contact .rp-hint, #contact .rp-meta{ display: none !important; }
+
+/* ---- bigger 4-in-a-row grid (desktop only, same order) ---- */
+@media (min-width: 1000px){
+  #contact .container{ max-width: min(1440px, 96vw) !important; }
+  #contact .council-cards-grid{
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: var(--cpw-gap) !important;
+    width: 100% !important;
+    max-width: var(--cpw-grid-max) !important;
+    margin-left: auto !important; margin-right: auto !important;
+  }
+}
+
+/* ---- card shell (applies only after JS adds .cpw-card) ---- */
+#contact .council-card.cpw-card{
+  position: relative !important;
+  display: block !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  width: 100% !important; max-width: none !important; margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important; min-height: 0 !important; max-height: none !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important; visibility: visible !important;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (max-width: 999px){
+  #contact .council-card.cpw-card{ max-width: 460px !important; margin-left: auto !important; margin-right: auto !important; }
+}
+#contact .cpw-card .card-glow-edge{ display: none !important; }
+
+/* ---- photo: full width, tall, never scales on hover ---- */
+#contact .cpw-card .council-photo-wrap{
+  position: relative !important;
+  width: 100% !important; height: auto !important;
+  min-height: 0 !important; max-height: none !important;
+  aspect-ratio: 5 / 7 !important;
+  aspect-ratio: var(--cpw-photo-ratio, 5 / 7) !important;
+  margin: 0 !important; padding: 0 !important;
+  border-radius: 0 !important; overflow: hidden !important;
+  transform: none !important; transition: none !important;
+}
+#contact .cpw-card .council-rect-img{
+  position: absolute !important; inset: 0 !important;
+  display: block !important;
+  width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important;
+  object-fit: cover !important; object-position: center top !important;
+  transform: none !important; filter: none !important; transition: none !important;
+}
+
+/* ---- default state: name + post BELOW the photo, compact and always visible ---- */
+#contact .cpw-card .council-info-body{
+  position: static !important;
+  display: block !important;
+  width: auto !important; height: auto !important;
+  min-height: 0 !important; max-height: none !important;
+  margin: 0 !important; padding: 10px 10px 12px !important;
+  overflow: visible !important;
+  transform: none !important; clip-path: none !important;
+  opacity: 1 !important; visibility: visible !important;
+}
+#contact .cpw-card .member-name{
+  margin: 0 !important; line-height: 1.25 !important;
+  font-size: 15px !important;
+  font-size: clamp(14px, 1.1vw + 9px, 17px) !important;
+}
+#contact .cpw-card .member-role{
+  margin: 2px 0 0 !important; line-height: 1.3 !important;
+  font-size: 11px !important;
+  font-size: clamp(10.5px, .5vw + 8px, 12.5px) !important;
+}
+
+/* ---- keyboard / screen-reader toggle (covers the card, under the panel) ---- */
+#contact .cpw-card .cpw-toggle{ all: unset; position: absolute; inset: 0; z-index: 4; cursor: pointer; }
+#contact .cpw-card .cpw-toggle:focus-visible{
+  outline: 2px solid hsl(var(--cpw-hue, 190) 90% 65%); outline-offset: -4px;
+}
+
+/* ---- the ripple portal: two circles growing from the pointer ---- */
+#contact .cpw-card .cpw-wipe{
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  -webkit-clip-path: circle(0px at var(--cpw-x, 50%) var(--cpw-y, 50%));
+          clip-path: circle(0px at var(--cpw-x, 50%) var(--cpw-y, 50%));
+  transition: clip-path var(--cpw-close-dur) var(--cpw-ease),
+              -webkit-clip-path var(--cpw-close-dur) var(--cpw-ease);
+}
+#contact .cpw-card .cpw-wipe-a{      /* glowing liquid rim (cyan to blue) */
+  background: linear-gradient(135deg,
+    hsl(var(--cpw-hue, 190) 90% 52%),
+    hsl(calc(var(--cpw-hue, 190) + 20) 90% 56%));
+}
+#contact .cpw-card .cpw-wipe-b{      /* dark glass panel */
+  background:
+    radial-gradient(circle at 100% 0%, hsl(var(--cpw-hue, 190) 90% 50% / .28), transparent 55%),
+    linear-gradient(160deg, hsl(var(--cpw-hue, 190) 45% 12% / .97), hsl(calc(var(--cpw-hue, 190) + 15) 45% 7% / .98));
+}
+#contact .cpw-card.cpw-open .cpw-wipe{
+  -webkit-clip-path: circle(var(--cpw-r, 150%) at var(--cpw-x, 50%) var(--cpw-y, 50%));
+          clip-path: circle(var(--cpw-r, 150%) at var(--cpw-x, 50%) var(--cpw-y, 50%));
+  transition-duration: var(--cpw-dur);
+}
+#contact .cpw-card.cpw-open .cpw-wipe-b{ transition-delay: 90ms; }
+#contact .cpw-card:not(.cpw-open) .cpw-wipe-a{ transition-delay: 90ms; }
+#contact .cpw-card.cpw-noanim .cpw-wipe{ transition: none !important; }
+
+/* ---- contact panel ---- */
+#contact .cpw-card .cpw-panel{
+  position: absolute; inset: 0; z-index: 6;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px; padding: clamp(12px, 6%, 22px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  visibility: hidden; pointer-events: none;
+  color: #fff; text-align: center;
+  container-type: inline-size;
+  transition: visibility 0s linear var(--cpw-close-dur);
+}
+#contact .cpw-card .cpw-panel > :first-child{ margin-top: auto; }
+#contact .cpw-card .cpw-panel > :last-child{ margin-bottom: auto; }
+#contact .cpw-card.cpw-open .cpw-panel{ visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+#contact .cpw-card .cpw-item{ width: 100%; opacity: 0; transform: translateY(14px); transition: opacity .15s ease, transform .15s ease; }
+#contact .cpw-card.cpw-open .cpw-item{
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--cpw-ease) calc(280ms + var(--i, 0) * 70ms),
+              transform .6s var(--cpw-ease) calc(280ms + var(--i, 0) * 70ms);
+}
+
+#contact .cpw-card .cpw-p-name{
+  font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  font-size: 19px; font-size: clamp(16px, 8cqw, 22px);
+}
+#contact .cpw-card .cpw-p-role{
+  margin-top: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+  font-size: 11px; font-size: clamp(10px, 4cqw, 12px);
+  color: hsl(var(--cpw-hue, 190) 90% 72%);
+}
+
+/*
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Contact — Ripple Portal Wipe (v4) ===== */
+#contact{
+  --cpw4-dur: 650ms;
+  --cpw4-close: 450ms;
+  --cpw4-ease: cubic-bezier(.22, 1, .36, 1);
+  --cpw4-photo-ratio: 2 / 3;                 /* photo shape (width / height). 3 / 5 = even taller, 3 / 4 = shorter */
+  --cpw4-gap: clamp(14px, 1.6vw, 28px);      /* space between cards */
+  --cpw4-max: 1400px;                        /* max width of the 4-card row */
+  --cpw4-card-bg: linear-gradient(180deg, #0f1626, #0a0f1c);
+}
+@media (max-width: 991px){ #contact{ --cpw4-photo-ratio: 3 / 4; } }
+@media (max-width: 540px){ #contact{ --cpw4-photo-ratio: 4 / 5; } }
+
+/* give the section more room on desktop so the cards can be bigger */
+@media (min-width: 992px){
+  #contact > .container{
+    width: min(96vw, 1500px) !important; max-width: none !important;
+    margin-left: auto !important; margin-right: auto !important;
+  }
+}
+
+/* ---- grid: 4 in a row on desktop, 2 on tablet, 1 on phone ---- */
+#contact .cpw4-grid{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cpw4-gap);
+  width: 100%; max-width: var(--cpw4-max);
+  margin: 0 auto; padding: 0;
+  align-items: start;
+}
+@media (max-width: 991px){ #contact .cpw4-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; } }
+@media (max-width: 540px){ #contact .cpw4-grid{ grid-template-columns: minmax(0, 1fr); max-width: 380px; } }
+
+/* ---- card ---- */
+#contact .cpw4-card{
+  position: relative; display: block; box-sizing: border-box;
+  width: 100%; min-width: 0; margin: 0; padding: 0;
+  overflow: hidden; isolation: isolate;
+  border-radius: 20px;
+  background: var(--cpw4-card-bg);
+  border: 1px solid hsl(var(--h, 190) 60% 55% / .22);
+  color: #fff; text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+
+/* photo (never scales) */
+#contact .cpw4-photo{
+  position: relative; width: 100%;
+  aspect-ratio: 2 / 3;
+  aspect-ratio: var(--cpw4-photo-ratio, 2 / 3);
+  overflow: hidden; background: #111827;
+}
+#contact .cpw4-img{
+  position: absolute; top: 0; left: 0;
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  object-fit: cover; object-position: center top;
+  transform: none; filter: none; transition: none;
+  user-select: none; -webkit-user-drag: none;
+}
+
+/* name + post: always visible, directly below the photo, compact */
+#contact .cpw4-cap{ position: relative; z-index: 1; padding: 10px 10px 12px; }
+#contact .cpw4-name{
+  margin: 0; color: #fff; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere;
+  font-size: 16px; font-size: clamp(15px, .9vw + 10px, 19px);
+}
+#contact .cpw4-role{
+  margin: 2px 0 0; line-height: 1.3; font-weight: 600; letter-spacing: .04em;
+  color: hsl(var(--h, 190) 80% 72%);
+  font-size: 11.5px; font-size: clamp(11px, .4vw + 9px, 13px);
+}
+
+/* keyboard / screen-reader toggle (covers the card, under the panel) */
+#contact .cpw4-toggle{
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4;
+  margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+#contact .cpw4-toggle:focus-visible{ outline: 2px solid hsl(var(--h, 190) 90% 65%); outline-offset: -4px; }
+
+/* ---- the ripple portal: two circles growing from the pointer ---- */
+#contact .cpw4-wipe{
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none;
+  -webkit-clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+          clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+  transition: clip-path var(--cpw4-close) var(--cpw4-ease),
+              -webkit-clip-path var(--cpw4-close) var(--cpw4-ease);
+}
+#contact .cpw4-wipe-a{      /* glowing liquid rim (cyan to blue) */
+  background: linear-gradient(135deg, hsl(var(--h, 190) 90% 52%), hsl(calc(var(--h, 190) + 20) 90% 56%));
+}
+#contact .cpw4-wipe-b{      /* dark glass panel */
+  background:
+    radial-gradient(circle at 100% 0%, hsl(var(--h, 190) 90% 50% / .28), transparent 55%),
+    linear-gradient(160deg, hsl(var(--h, 190) 45% 12% / .97), hsl(calc(var(--h, 190) + 15) 45% 7% / .98));
+}
+#contact .cpw4-card.cpw4-open .cpw4-wipe{
+  -webkit-clip-path: circle(var(--r, 150%) at var(--x, 50%) var(--y, 50%));
+          clip-path: circle(var(--r, 150%) at var(--x, 50%) var(--y, 50%));
+  transition-duration: var(--cpw4-dur);
+}
+#contact .cpw4-card.cpw4-open .cpw4-wipe-b{ transition-delay: 90ms; }
+#contact .cpw4-card:not(.cpw4-open) .cpw4-wipe-a{ transition-delay: 90ms; }
+#contact .cpw4-card.cpw4-noanim .cpw4-wipe{ transition: none !important; }
+
+/* ---- contact panel ---- */
+#contact .cpw4-panel{
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 6;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px; padding: clamp(12px, 6%, 22px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  visibility: hidden; pointer-events: none;
+  color: #fff; text-align: center;
+  container-type: inline-size;
+  transition: visibility 0s linear var(--cpw4-close);
+}
+#contact .cpw4-panel > :first-child{ margin-top: auto; }
+#contact .cpw4-panel > :last-child{ margin-bottom: auto; }
+#contact .cpw4-card.cpw4-open .cpw4-panel{ visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+#contact .cpw4-item{ width: 100%; opacity: 0; transform: translateY(14px); transition: opacity .15s ease, transform .15s ease; }
+#contact .cpw4-card.cpw4-open .cpw4-item{
+  opacity: 1; transform: none;
+  transition: opacity .5s var(--cpw4-ease) calc(280ms + var(--i, 0) * 70ms),
+              transform .6s var(--cpw4-ease) calc(280ms + var(--i, 0) * 70ms);
+}
+
+#contact .cpw4-pname{
+  font-weight: 800; line-height: 1.15; overflow-wrap: anywhere;
+  font-size: 19px; font-size: clamp(16px, 8cqw, 22px);
+}
+#contact .cpw4-prole{
+  margin-top: 3px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+  color: hsl(var(--h, 190) 90% 72%);
+  font-size: 11px; font-size: clamp(10px, 4cqw, 12px);
+}
+
+/* phone / email rows + social buttons */
+#contact .cpw4-row, #contact .cpw4-call, #contact .cpw4-btn{
+  box-sizing: border-box; position: relative; overflow: hidden;
+  display: flex; align-items: center; min-height: 44px; margin: 0;
+  border-radius: 12px; color: #fff; text-decoration: none; cursor: pointer;
+  font-family: inherit;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18);
+  -webkit-appearance: none; appearance: none;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), background .25s ease, border-color .25s ease;
+}
+#contact .cpw4-row{
+  gap: 10px; width: 100%; padding: 10px 12px; text-align: left; line-height: 1.3; overflow-wrap: anywhere;
+  font-size: 13px; font-size: clamp(11.5px, 4.6cqw, 14px);
+}
+#contact .cpw4-txt{ min-width: 0; }
+#contact .cpw4-ico{ flex: 0 0 auto; display: grid; place-items: center; color: hsl(var(--h, 190) 90% 70%); }
+#contact .cpw4-phone{ display: flex; gap: 8px; width: 100%; }
+#contact .cpw4-phone .cpw4-row{ flex: 1 1 auto; min-width: 0; }
+#contact .cpw4-call{ flex: 0 0 44px; width: 44px; justify-content: center; padding: 0; color: hsl(var(--h, 190) 90% 70%); }
+#contact .cpw4-socials{ display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 8px; width: 100%; }
+#contact .cpw4-btn{ justify-content: center; gap: 6px; padding: 8px; font-size: 12px; font-weight: 600; }
+#contact .cpw4-btn svg{ flex: 0 0 auto; width: 16px; height: 16px; color: hsl(var(--h, 190) 90% 70%); }
+#contact .cpw4-btn:active, #contact .cpw4-call:active{ transform: scale(.94); }
+#contact .cpw4-row:focus-visible, #contact .cpw4-call:focus-visible, #contact .cpw4-btn:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+
+/* very narrow cards: icons only for socials, no row icons */
+@container (max-width: 220px){
+  #contact .cpw4-btn span{ display: none; }
+  #contact .cpw4-row .cpw4-ico{ display: none; }
+  #contact .cpw4-row{ padding: 8px; }
+}
+
+/* ripple on press */
+#contact .cpw4-ripple{
+  position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgba(255,255,255,.5); pointer-events: none; animation: cpw4-rip .6s ease-out forwards;
+}
+@keyframes cpw4-rip{ to{ transform: scale(26); opacity: 0; } }
+
+/* desktop-only hover polish (never sticks on touch) */
+@media (hover: hover) and (pointer: fine){
+  #contact .cpw4-card:hover, #contact .cpw4-card.cpw4-open{
+    border-color: hsl(var(--h, 190) 90% 60% / .6);
+    box-shadow: 0 14px 40px -10px hsl(var(--h, 190) 90% 55% / .5);
+  }
+  #contact .cpw4-row:hover, #contact .cpw4-call:hover, #contact .cpw4-btn:hover{
+    background: rgba(255,255,255,.16); border-color: hsl(var(--h, 190) 90% 65% / .7);
+  }
+  #contact .cpw4-btn:hover, #contact .cpw4-call:hover{ transform: translateY(-3px); }
+}
+
+/* toast */
+.cpw4-toast{
+  position: fixed; left: 50%; bottom: 24px; z-index: 99999;
+  transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  padding: 12px 18px; border-radius: 999px; font-size: 14px; color: #fff;
+  background: rgba(10,14,26,.95); border: 1px solid rgba(0,200,255,.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.cpw4-toast.show{ opacity: 1; transform: translate(-50%, 0); }
+
+/* reduced motion: plain fade instead of the wipe */
+@media (prefers-reduced-motion: reduce){
+  #contact .cpw4-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 0; transition: opacity .2s linear 0s !important; }
+  #contact .cpw4-card.cpw4-open .cpw4-wipe{ -webkit-clip-path: none; clip-path: none; opacity: 1; }
+  #contact .cpw4-item{ transform: none !important; transition: opacity .2s linear 0s !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Desktop-only: center the 4-card row in the viewport ===== */
+@media (min-width: 992px) {
+  #contact { --cpw4-photo-ratio: 3 / 4; }
+
+  #contact :has(.cpw4-grid) {
+    overflow: visible !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  #contact .cpw4-grid {
+    --cpw4-edge: clamp(16px, 3vw, 56px);       /* equal space left and right */
+    width: min(1320px, calc(var(--cpw4-vw, 100vw) - 2 * var(--cpw4-edge))) !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    left: var(--cpw4-shift, 0px) !important;   /* set by main.js */
+    transform: none !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    box-sizing: border-box !important;
+  }
+
+  #contact .cpw4-card { width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 992px) {
+  #contact {
+    --cpw4-photo-ratio: 3 / 4;
+  }
+
+  /* Keep the section heading and card row on the same centered axis. */
+  #contact > .container {
+    width: min(100%, 1500px) !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+    translate: 0 0 !important;
+  }
+
+  #contact .section-title-wrap,
+  #contact .council-category-block {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #contact .cpw4-grid {
+    position: static !important;
+    width: min(100%, 1400px) !important;
+    max-width: 1400px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    box-sizing: border-box !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
