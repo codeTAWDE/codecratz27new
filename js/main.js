@@ -465,7 +465,7 @@
      06. PREVIOUS WINNERS MODAL
      ========================================================================== */
   function initWinnerModal() {
-    const modal = document.getElementById('winner-modal');
+    const modal = document.getlementById('winner-modal');
     const closeBtn = document.getElementById('winner-modal-close');
     const thumbBoxes = document.querySelectorAll('.winner-thumb-box');
 
