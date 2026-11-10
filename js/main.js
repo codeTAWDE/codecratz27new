@@ -465,7 +465,7 @@
      06. PREVIOUS WINNERS MODAL
      ========================================================================== */
   function initWinnerModal() {
-    const modal = document.getlementById('winner-modal');
+    const modal = document.getElementById('winner-modal');
     const closeBtn = document.getElementById('winner-modal-close');
     const thumbBoxes = document.querySelectorAll('.winner-thumb-box');
 
@@ -490,7 +490,7 @@
         if (collegeEl) collegeEl.textContent = winner.collegeName;
         if (trackEl) trackEl.textContent = winner.problemTrack;
 
-        modal.classList.add('open');
+        modal.classList.dd('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
       });
