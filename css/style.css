@@ -245,8 +245,8 @@ button {
 /* 1. Circular Logo with Quantum Scanning Ring */
 .loader-logo-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 175px;
+  height: 175px;
   margin: 0 auto 1.5rem auto;
   display: flex;
   align-items: center;
@@ -1213,6 +1213,7 @@ button {
   backdrop-filter: blur(8px);
 }
 
+
 /* ==========================================================================
    03. TIMELINE SECTION (PARALLAX Animation, IIT E-Summit Style, Title First)
    ========================================================================== */
@@ -1372,7 +1373,7 @@ button {
 
 .milestone-date-badge {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #FFFFFF;
   background: #141A28;
@@ -2194,7 +2195,7 @@ button {
 }
 
 .back-desc {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 1.25rem;
@@ -2884,7 +2885,7 @@ button {
   justify-content: space-between;
   text-align: left;
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #FFFFFF;
 }
@@ -4005,6 +4006,19 @@ background-clip: text;
 
   .interactive-map-container {
     height: 300px;
+  }
+
+  /* Location Card: Vertical stacking for mobile */
+  .venue-card-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .open-maps-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .ps-card-actions {
@@ -5445,3 +5459,73 @@ background-clip: text;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Timeline Date Box - Mobile Only */
+@media (max-width: 768px) {
+  .milestone-date-badge {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.5rem;
+  }
+}
+
+
+
+
+
+/* College Description - Mobile Only */
+@media (max-width: 768px) {
+  .about-card-text.big-paragraph {
+    font-size: 1.15rem;
+  }
+}
+@media (max-width: 768px) {
+  .about-card-text.big-paragraph {
+    text-align: center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
