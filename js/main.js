@@ -374,76 +374,97 @@
     });
   }
 
-  /* ==========================================================================
-     05. PROBLEM STATEMENTS MODAL (Instruction 4)
-     Title -> 1. Problem Description -> 2. Desired Solution Features ->
-     3. Brownie Point Features -> 4. Recommend Techstack -> Register (LEFT) & Close (RIGHT)
+
+
+  
+    /* ==========================================================================
+     05. PROBLEM STATEMENTS MODAL CONTROLLER (BULLETPROOF CLICK HANDLER)
      ========================================================================== */
   function initProblemModal() {
     const modal = document.getElementById('problem-modal');
-    const modalContainer = modal ? modal.querySelector('.modal-container') : null;
+    if (!modal) return;
+
+    let dynamicContent = document.getElementById('modal-dynamic-content');
+    // Fallback: if modal-dynamic-content div is missing, use modal-body-block
+    if (!dynamicContent) {
+      dynamicContent = modal.querySelector('.modal-body-block');
+    }
+
+    const registerBtn = document.getElementById('modal-register-btn');
     const closeBtn = document.getElementById('modal-close');
     const bottomCloseBtn = document.getElementById('modal-bottom-close');
-    const openBtns = document.querySelectorAll('.view-problem-btn');
 
-    const trackBadgeEl = document.getElementById('modal-track-badge');
-    const trackTitleEl = document.getElementById('modal-track-title');
-    const fullDescEl = document.getElementById('modal-full-desc');
-    const desiredFeaturesEl = document.getElementById('modal-desired-features');
-    const brownieFeaturesEl = document.getElementById('modal-brownie-features');
-    const techstackEl = document.getElementById('modal-techstack');
-    const modalRegBtn = document.getElementById('modal-register-btn');
+    // Individual Google Form links per Problem Statement
+    const formLinks = {
+      'PS-01': 'https://forms.gle/4SUvZV3XW7ZuRMXdA',
+      'PS-02': 'https://forms.gle/4SUvZV3XW7ZuRMXdA',
+      'PS-03': 'https://forms.gle/4SUvZV3XW7ZuRMXdA',
+      'PS-04': 'https://forms.gle/4SUvZV3XW7ZuRMXdA'
+    };
 
-    if (!modal || !window.CODECRATZ_DATA) return;
+    // Color theme classes per Problem Statement
+    const themeClasses = {
+      'PS-01': 'modal-theme-cyan',
+      'PS-02': 'modal-theme-purple',
+      'PS-03': 'modal-theme-green',
+      'PS-04': 'modal-theme-pink'
+    };
 
-    openBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const problemId = btn.getAttribute('data-problem-id');
-        const problem = window.CODECRATZ_DATA.problemStatements.find((p) => p.id === problemId);
-        if (!problem) return;
+    // Use event delegation on document so clicks on text/arrows always work
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.details-btn, [data-modal-target]');
+      if (!btn) return;
 
-        if (trackBadgeEl) {
-          trackBadgeEl.textContent = problem.trackLabel || `TRACK ${problem.id}`;
+      e.preventDefault();
+      const problemId = btn.getAttribute('data-modal-target');
+      if (!problemId) return;
+
+      const template = document.getElementById(`tmpl-${problemId}`);
+      if (!template) {
+        console.warn(`Template tmpl-${problemId} not found in HTML!`);
+        return;
+      }
+
+            // Set the main Problem Statement Title below the ₹10,000 Prize Pool badge
+      const modalTitle = document.getElementById('modal-track-title');
+      const card = btn.closest('.ps-card');
+      const cardTitle = card ? card.querySelector('.ps-title') : null;
+      if (modalTitle && cardTitle) {
+        modalTitle.textContent = cardTitle.textContent.trim();
+      }
+
+      if (dynamicContent) {
+        // Clone template content safely
+        dynamicContent.innerHTML = '';
+        dynamicContent.appendChild(template.content.cloneNode(true));
+        
+        // Set theme
+        modal.classList.remove('modal-theme-cyan', 'modal-theme-purple', 'modal-theme-green', 'modal-theme-pink');
+        if (themeClasses[problemId]) {
+          modal.classList.add(themeClasses[problemId]);
         }
-        if (trackTitleEl) trackTitleEl.textContent = problem.title;
-        if (fullDescEl) fullDescEl.textContent = problem.description;
 
-        if (modalRegBtn) {
-          modalRegBtn.href = problem.registrationLink || window.CODECRATZ_DATA.event.googleFormGeneral || "https://forms.gle/4SUvZV3XW7ZuRMXdA";
+        // Set Google form link
+        if (registerBtn && formLinks[problemId]) {
+          registerBtn.href = formLinks[problemId];
         }
 
-        if (modalContainer) {
-          modalContainer.classList.remove('modal-theme-cyan', 'modal-theme-purple', 'modal-theme-green', 'modal-theme-pink');
-          if (problem.tagColor) {
-            modalContainer.classList.add(`modal-theme-${problem.tagColor}`);
-          }
-        }
-
-        if (desiredFeaturesEl && Array.isArray(problem.desiredSolutionFeatures)) {
-          desiredFeaturesEl.innerHTML = problem.desiredSolutionFeatures
-            .map((item) => `<li><span class="bullet-arrow">▹</span><span>${item}</span></li>`)
-            .join('');
-        }
-
-        if (brownieFeaturesEl && Array.isArray(problem.browniePointFeatures)) {
-          brownieFeaturesEl.innerHTML = problem.browniePointFeatures
-            .map((item) => `<li><span class="bullet-arrow gold">★</span><span>${item}</span></li>`)
-            .join('');
-        }
-
-        if (techstackEl) {
-          techstackEl.innerHTML = `<span class="techstack-text">${problem.recommendedTechstack || ''}</span>`;
-        }
-
-        modal.classList.add('open');
+                // Show modal (handles both .active, .is-open, and inline display)
+        modal.classList.add('active', 'is-open');
         modal.setAttribute('aria-hidden', 'false');
+        modal.style.display = 'flex';
+        modal.style.opacity = '1';
+        modal.style.visibility = 'visible';
         document.body.style.overflow = 'hidden';
-      });
+      }
     });
 
     function closeModal() {
-      modal.classList.remove('open');
+      modal.classList.remove('active', 'is-open');
       modal.setAttribute('aria-hidden', 'true');
+      modal.style.display = 'none';
+      modal.style.opacity = '';
+      modal.style.visibility = '';
       document.body.style.overflow = '';
     }
 
@@ -454,12 +475,13 @@
       if (e.target === modal) closeModal();
     });
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
         closeModal();
       }
     });
   }
+
 
   /* ==========================================================================
      06. PREVIOUS WINNERS MODAL
