@@ -5265,3 +5265,99 @@ button {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------------------------------------
+   1. Problem Description – boxed UI
+   ------------------------------------------------------------------ */
+.problem-desc-box {
+  /* Light background that matches the existing dark theme */
+  background: rgba(255, 255, 255, 0.04);   /* subtle white‑gray */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 20px 24px;                  /* comfortable inner spacing */
+  margin: 18px auto;                   /* space above & below the box */
+  max-width: 840px;                    /* keep it aligned with other modal text */
+  text-align: left;                    /* **left‑align** content */
+}
+
+/* Paragraphs inside the box – keep typography consistent */
+.problem-desc-box p {
+  color: #CBD5E1;          /* same colour as other modal body text */
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 12px;      /* space between paragraphs */
+}
+
+/* Mobile‑first: full‑width on tiny screens, then shrink a bit */
+@media (max-width: 640px) {
+  .problem-desc-box {
+    padding: 16px 18px;
+    margin: 12px 8px;      /* keep a tiny gutter on phones */
+  }
+}
+
+/* Desktop / Laptop – keep the same max‑width but center the box */
+@media (min-width: 1024px) {
+  .problem-desc-box {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

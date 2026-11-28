@@ -274,7 +274,7 @@
      03. HACKATHON COUNTDOWN TIMER
      ========================================================================== */
   function initCountdown() {
-    const targetDate = new Date('2026-11-30T11:00:00+05:30').getTime();
+    const targetDate = new Date('2026-12-15T11:00:00+05:30').getTime();
     const daysEl = document.getElementById('timer-days');
     const hoursEl = document.getElementById('timer-hours');
     const minsEl = document.getElementById('timer-mins');

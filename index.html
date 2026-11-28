@@ -246,7 +246,7 @@
                 </div>
                 <div class="prize-value-display pure-value">
                   <span class="currency-symbol">₹</span>
-                  <span class="amount" data-count-up="40000" aria-label="40,000">0</span>
+                  <span class="amount" data-count-up="20000" aria-label="20,000">0</span>
                   <span class="suffix">/-</span>
                 </div>
               </div>
@@ -256,7 +256,7 @@
                 <div class="card-glow-edge"></div>
                 <div class="countdown-header-row">
                   <span class="countdown-badge">DEADLINE</span>
-                  <span class="countdown-date">30<sup>th</sup> Nov. 2026</span>
+                  <span class="countdown-date">15<sup>th</sup> Dec. 2026</span>
                 </div>
                 <div class="countdown-grid" id="countdown-grid">
                   <div class="timer-unit">
@@ -588,7 +588,7 @@
             </svg>
           </div>
           <div class="ps-track-meta">
-            <span class="ps-prize-pill">PS.1 / ₹10,000 PRIZE</span>
+            <span class="ps-prize-pill">PS.1 / ₹5,000 PRIZE</span>
           </div>
         </div>
 
@@ -624,7 +624,7 @@
             </svg>
           </div>
           <div class="ps-track-meta">
-            <span class="ps-prize-pill">PS.2 / ₹10,000 PRIZE</span>
+            <span class="ps-prize-pill">PS.2 / ₹5,000 PRIZE</span>
           </div>
         </div>
 
@@ -659,7 +659,7 @@
             </svg>
           </div>
           <div class="ps-track-meta">
-            <span class="ps-prize-pill">PS.3 / ₹10,000 PRIZE</span>
+            <span class="ps-prize-pill">PS.3 / ₹5,000 PRIZE</span>
           </div>
         </div>
 
@@ -693,7 +693,7 @@
             </svg>
           </div>
           <div class="ps-track-meta">
-            <span class="ps-prize-pill">PS.4 / ₹10,000 PRIZE</span>
+            <span class="ps-prize-pill">PS.4 / ₹5,000 PRIZE</span>
           </div>
         </div>
 
@@ -1608,14 +1608,16 @@
 
             <div class="faq-item">
               <button class="faq-question-btn" aria-expanded="false">
-                <span>How will the ₹40,000 cash prize pool be disbursed?</span>
+                <span>How will the ₹20,000 cash prize pool be disbursed?</span>
                 <span class="faq-chevron">▾</span>
               </button>
               <div class="faq-answer-panel">
-                <p>Each of the four problem statements carries an independent ₹10,000 cash prize awarded to its respective track champion, along with official trophies, MSBTE-recognized achievement certificates, and direct industry recognition.</p>
+                <p>Each of the four problem statements carries an independent ₹5,000 cash prize awarded to its respective track champion, along with official trophies, MSBTE-recognized achievement certificates, and direct industry recognition.</p>
               </div>
             </div>
             
+
+<!-- 
             <div class="faq-item">
               <button class="faq-question-btn" aria-expanded="false">
                 <span>What on-campus facilities are provided during the 24 hours?</span>
@@ -1645,6 +1647,8 @@
                 <p>Fr. Agnel Polytechnic provides air-conditioned high-speed computer labs, power outlets for every desk, ultra-fast gigabit campus internet, continuous refreshments, midnight snacks, full meals, and secure rest areas.</p>
               </div>
             </div>
+ -->
+
 
           </div>
 
@@ -1769,7 +1773,7 @@
     
         <div class="modal-header-block">
       <div class="modal-badge-row">
-        <span class="modal-prize-tag">₹10,000 PRIZE </span>
+        <span class="modal-prize-tag">₹5,000 PRIZE </span>
       </div>
       <h3 class="modal-title-centered" id="modal-track-title"></h3>
     </div>
@@ -1809,18 +1813,25 @@
               data-title="Smart Embedded System for Real-Time Indoor Air Quality Monitoring and Intelligent Environmental Management" 
               data-reg-link="https://forms.gle/4SUvZV3XW7ZuRMXdA">
       
-      <!-- 1. Problem Description -->
-      <div class="modal-field-group">
-        <h4 class="modal-heading-label centered-heading">1. Problem Description</h4>
-        <div class="modal-desc-paragraphs centered-text-block">
-          <p>Indoor air quality plays a significant role in human health, comfort, concentration, and overall productivity. Educational institutions, offices, hospitals, laboratories, and other public spaces often experience changing environmental conditions due to overcrowding, inadequate ventilation, dust accumulation, temperature variations, and harmful airborne pollutants.</p>
-          <p>Despite these concerns, many indoor environments lack reliable systems for continuously monitoring air quality and identifying potentially unsafe conditions. Environmental parameters such as temperature, humidity, particulate matter, and gases like carbon dioxide and carbon monoxide are often monitored manually or through individual standalone instruments. Such approaches provide limited visibility into changing environmental conditions and may fail to identify problems before they become serious.</p>
-          <p>Existing monitoring solutions can also be expensive, difficult to maintain, dependent on continuous human supervision, or limited to displaying sensor readings without providing meaningful alerts or actionable insights. In environments with limited resources, implementing comprehensive monitoring infrastructure can be particularly challenging.</p>
-          <p>The absence of continuous monitoring and timely notifications can lead to prolonged exposure to unhealthy environmental conditions, reduced productivity, discomfort, and potential health risks. Furthermore, the lack of automated environmental management can result in inefficient use of ventilation systems, cooling equipment, and other electrical resources.</p>
-          <p>There is a need for an affordable, reliable, and intelligent embedded system capable of continuously monitoring indoor environmental conditions, identifying abnormal situations, and assisting users in maintaining healthier and more efficient indoor spaces.</p>
-          <p>Participants are challenged to develop an embedded solution that can acquire environmental data through suitable sensing technologies, process and interpret the collected information, communicate important updates, and support appropriate responses to changing environmental conditions.</p>
-          <p>The proposed system should be adaptable to different indoor environments while prioritizing affordability, reliability, low power consumption, scalability, and ease of use.</p>
-          <p>Participants are encouraged to explore innovative hardware and software approaches without being restricted to any particular technology or implementation methodology.</p>
+      <!-- -------------------------------------------------------------
+     1. Problem Description – boxed, left‑aligned, responsive
+     ------------------------------------------------------------- -->
+<div class="modal-field-group">
+  <h4 class="modal-heading-label">1. Problem Description</h4>
+  <!-- NEW WRAPPER -->
+  <div class="problem-desc-box">
+    <!-- keep your original paragraphs exactly as they were -->
+        
+        
+
+          <p>Indoor air quality significantly affects human health, comfort, concentration, and productivity. However, places such as educational institutions, offices, hospitals, and laboratories often face air quality issues due to overcrowding, poor ventilation, dust, temperature changes, and harmful pollutants.
+</p>
+          <p>Existing monitoring methods are often manual, expensive, difficult to maintain, or limited to displaying sensor readings without providing timely alerts or actionable insights. As a result, unsafe environmental conditions may go unnoticed, leading to health risks, discomfort, reduced productivity, and inefficient energy consumption.</p>
+          <p>There is a need for an affordable, reliable, and intelligent embedded system that continuously monitors indoor environmental parameters such as temperature, humidity, particulate matter, carbon dioxide, and carbon monoxide.</p>
+          <p>Participants are challenged to develop a system that collects and processes environmental data, detects abnormal conditions, sends timely notifications, and supports appropriate actions to maintain healthier and more energy-efficient indoor environments.</p>
+          <p>The proposed solution should prioritize affordability, reliability, low power consumption, scalability, and ease of use while remaining adaptable to different indoor environments.</p>
+          
+          
         </div>
       </div>
 
@@ -1829,31 +1840,49 @@
         <h4 class="modal-heading-label">2. Desired Solution Features</h4>
         <p class="modal-section-intro">The proposed embedded system should ideally incorporate the following capabilities:</p>
         <ol class="modal-numbered-list">
-          <li><strong>Multi-Parameter Environmental Monitoring:</strong> Monitor important indoor environmental parameters such as temperature, humidity, air quality, particulate matter (PM2.5/PM10), and relevant harmful gases.</li>
-          <li><strong>Real-Time Data Acquisition:</strong> Continuously collect environmental readings and process sensor data to provide an updated understanding of indoor conditions.</li>
-          <li><strong>Intelligent Alert Mechanism:</strong> Generate immediate alerts whenever monitored environmental parameters exceed predefined safe or acceptable thresholds.</li>
-          <li><strong>Environmental Status Display:</strong> Provide a simple and understandable interface displaying current environmental conditions, sensor readings, and overall air quality status.</li>
-          <li><strong>Automated Response Mechanism:</strong> Support automatic activation or deactivation of connected devices, such as exhaust fans, ventilation systems, or air purification units, based on environmental conditions.</li>
-          <li><strong>Data Logging and Historical Records:</strong> Store environmental readings over time to help users identify recurring problems and understand environmental changes.</li>
-          <li><strong>Remote Monitoring and Notifications:</strong> Allow authorized users to monitor environmental conditions and receive important alerts remotely.</li>
-          <li><strong>Reliable and Energy-Efficient Operation:</strong> Ensure continuous operation with optimized power consumption, reliable sensor readings, and appropriate handling of sensor failures or communication interruptions.</li>
-          <li><strong>Configurable Thresholds:</strong> Allow users to define or adjust environmental thresholds according to the requirements of different indoor environments.</li>
+          <li><strong>Multi-Parameter Monitoring:</strong> Monitor temperature, humidity, PM2.5/PM10, air quality, and harmful gases.</li>
+
+          <li><strong>Real-Time Data Acquisition:</strong> Continuously collect and process sensor readings.</li>
+
+          <li><strong>Intelligent Alerts:</strong> Generate immediate notifications when environmental parameters exceed safe limits.</li>
+
+          <li><strong>Status Display:</strong> Display sensor readings and overall air quality status through a simple interface.</li>
+
+          <li><strong>Automated Response:</strong> Automatically control exhaust fans, ventilation systems, and air purifiers based on environmental conditions.</li>
+
+          <li><strong>Data Logging:</strong> Store historical readings to identify environmental changes and recurring issues.</li>
+
+          <li><strong>Remote Monitoring:</strong> Enable remote access to environmental data and alerts.</li>
+
+          <li><strong>Reliable and Energy-Efficient Operation:</strong> Ensure continuous operation, accurate readings, low power consumption, and fault handling.</li>
+
+          <li><strong>Configurable Thresholds:</strong> Allow users to customize safety limits according to different indoor environments.</li>
         </ol>
       </div>
 
       <!-- 3. Brownie Point Features -->
-      <div class="modal-field-group">
+       <div class="modal-field-group">
         <h4 class="modal-heading-label">3. Brownie Point Features</h4>
         <p class="modal-section-intro">Participants can earn additional recognition by incorporating innovative capabilities such as:</p>
         <ol class="modal-numbered-list brownie-list">
-          <li><strong>AI-Based Environmental Prediction:</strong> Use historical environmental data to predict potential air quality deterioration and identify patterns before conditions become critical.</li>
-          <li><strong>Occupancy-Based Ventilation Management:</strong> Incorporate occupancy detection to understand room utilization and optimize ventilation based on the number of people present.</li>
-          <li><strong>Smart Energy Optimization:</strong> Automatically manage connected electrical equipment to maintain suitable environmental conditions while minimizing unnecessary energy consumption.</li>
-          <li><strong>Multi-Room Monitoring:</strong> Support multiple monitoring units across different rooms or buildings through a centralized monitoring platform.</li>
-          <li><strong>Advanced Data Visualization:</strong> Provide interactive dashboards, historical graphs, environmental trends, and comparative analysis of monitored locations.</li>
+
+          
+
+          <li><strong>AI-Based Environmental Prediction:</strong> Predict air quality deterioration using historical data and identify potential risks in advance.</li>
+
+          <li><strong>Occupancy-Based Ventilation:</strong> Automatically control electrical equipment to maintain healthy environmental conditions while reducing energy consumption.</li>
+
+          <li><strong>Smart Energy Optimization:</strong> Automatically control electrical equipment to maintain healthy environmental conditions while reducing energy consumption.</li>
+
+          <li><strong>Multi-Room Monitoring:</strong> Monitor multiple rooms or buildings through a centralized platform.</li>
+
+          <li><strong>Advanced Data Visualization:</strong> Provide interactive dashboards, historical graphs, environmental trends, and comparisons.</li>
+
           <li><strong>Offline Functionality:</strong> Maintain essential monitoring, alerts, and automated responses even when internet connectivity is unavailable.</li>
-          <li><strong>Predictive Maintenance:</strong> Identify abnormal sensor behaviour, potential hardware failures, or the need for sensor calibration and maintenance.</li>
-          <li><strong>Secure Device Communication:</strong> Incorporate authentication, protected communication, and secure data handling to prevent unauthorized access or manipulation of the system.</li>
+
+          <li><strong>Predictive Maintenance:</strong> Detect abnormal sensor behaviour, possible hardware failures, and calibration requirements.</li>
+
+          <li><strong>Secure Device Communication:</strong> Implement authentication and secure data handling to prevent unauthorized access or system manipulation.</li>
         </ol>
       </div>
 
@@ -1902,40 +1931,65 @@
               data-title="Smart Civic Issue Reporting & Resolution Platform" 
               data-reg-link="https://forms.gle/4SUvZV3XW7ZuRMXdA">
       
-      <!-- 1. Problem Description -->
-      <div class="modal-field-group">
-        <h4 class="modal-heading-label centered-heading">1. Problem Description</h4>
-        <div class="modal-desc-paragraphs centered-text-block">
-          <p>Urban and semi-urban communities frequently face civic issues such as potholes, overflowing garbage bins, damaged streetlights, water leakage, blocked drainage systems, damaged public infrastructure, and unhygienic public spaces.</p>
-          <p>These issues directly affect public safety, cleanliness, transportation, and the overall quality of life. However, reporting and resolving such problems can often be a frustrating experience for citizens.</p>
-          <p>Currently, civic complaints are commonly submitted through helplines, government portals, emails, social media platforms, or direct communication with local authorities. In many cases, citizens have limited visibility into what happens after submitting a complaint. They may not receive timely updates, find it difficult to follow up, or remain unaware of whether an issue has actually been resolved.</p>
-          <p>Furthermore, complaints can be scattered across different communication channels, making it difficult to organize, prioritize, and monitor them effectively. Duplicate complaints about the same issue may also create unnecessary administrative work, while urgent problems may remain unnoticed among less critical requests.</p>
-          <p>The absence of a transparent and centralized complaint management mechanism creates several challenges: <li><strong>Lack of Centralized Reporting:</strong> Citizens do not always have a single, convenient platform to report different types of civic issues. </li>
-          <li><strong>Limited Complaint Tracking:</strong> Citizens may not know whether their complaints have been received, assigned, or resolved. </li>
-          <li><strong>Delayed Issue Resolution:</strong> Without effective prioritization, urgent civic problems may not receive timely attention. </li>
-          <li><strong>Duplicate Complaints:</strong> Multiple reports about the same location or issue can make complaint management inefficient. </li>
-          <li><strong>Lack of Accountability:</strong> Citizens may have difficulty identifying the current status or responsible department for their complaints.</li>
-          <li><strong>Inefficient Monitoring:</strong> Authorities may lack a consolidated view of reported issues, pending complaints, and recurring problem areas. </li></p>
-          <p>There is a need for a centralized, user-friendly, and transparent digital platform that simplifies civic issue reporting and improves coordination between citizens and the responsible authorities.</p>
-          <p>Participants are challenged to develop a software-based solution that allows citizens to report civic problems, enables administrators to manage and monitor complaints, and provides clear updates throughout the resolution process.</p>
-          <p>The proposed platform should focus on improving accessibility, transparency, complaint organization, and resolution efficiency while remaining scalable for use in different communities and local administrative environments.</p>
-          <p>The solution should aim to make civic participation easier and help communities move towards a more responsive and accountable system of public issue management. </p>
+     <!-- -------------------------------------------------------------
+     1. Problem Description – boxed, left‑aligned, responsive
+     ------------------------------------------------------------- -->
+<div class="modal-field-group">
+  <h4 class="modal-heading-label">1. Problem Description</h4>
+  <!-- NEW WRAPPER -->
+  <div class="problem-desc-box">
+    <!-- keep your original paragraphs exactly as they were -->
+
+
+          <p>Urban and semi-urban communities frequently face civic issues such as potholes, overflowing garbage bins, damaged streetlights, water leakage, blocked drainage, and damaged public infrastructure. These problems affect public safety, cleanliness, transportation, and overall quality of life.</p>
+
+          <p>Existing complaint systems, including helplines, government portals, emails, and social media, often lack centralized reporting, transparent tracking, timely updates, and effective coordination. Duplicate complaints, delayed resolutions, and limited accountability further reduce their efficiency.</p>
+
+          
+
+          <p>Major challenges include:
+          <li><strong>Lack of Centralized Reporting:</strong>  No single platform to report different civic issues. </li>
+
+          <li><strong>Limited Complaint Tracking:</strong> Citizens cannot easily monitor complaint progress. </li>
+
+          <li><strong>Delayed Resolution:</strong> Urgent issues may not receive timely attention. </li>
+
+          <li><strong>Duplicate Complaints:</strong> Multiple reports of the same issue create administrative difficulties. </li>
+
+          <li><strong>Lack of Accountability:</strong> Limited visibility into responsible departments and complaint status.</li>
+
+          <li><strong>Inefficient Monitoring:</strong> Authorities lack a consolidated view of pending and recurring issues. </li></p>
+
+          <p>There is a need for a centralized, user-friendly, and transparent digital platform that simplifies civic issue reporting and improves coordination between citizens and authorities.</p>
+
+          <p>Participants are challenged to develop a software-based solution that enables citizens to report civic problems, allows administrators to manage complaints, and provides regular updates throughout the resolution process.</p>
+
+          <p>The proposed solution should prioritize accessibility, transparency, accountability, scalability, and efficient complaint resolution to create more responsive and responsible communities.</p>
+
+          
         </div>
       </div>
 
       <!-- 2. Desired Solution Features -->
       <div class="modal-field-group">
         <h4 class="modal-heading-label">2. Desired Solution Features</h4>
-        <p class="modal-section-intro">The proposed platform should ideally incorporate the following capabilities:</p>
+        <p class="modal-section-intro">The proposed civic issue management platform should include the following key capabilities:</p>
         <ol class="modal-numbered-list">
-          <li><strong>Citizen Registration and Login:</strong> Allow citizens to create accounts, securely access the platform, and maintain their complaint history.</li>
-          <li><strong>Civic Issue Reporting:</strong> Enable citizens to submit complaints by selecting an issue category, providing a description, uploading photographs, and specifying the problem's location.</li>
-          <li><strong>Complaint Tracking System:</strong> Generate a unique complaint ID for every submission and allow citizens to track progress through statuses such as Submitted, Under Review, In Progress, Resolved, and Rejected.</li>
-          <li><strong>Admin Dashboard:</strong> Provide administrators with a centralized interface to view complaints, manage reported issues, update statuses, and monitor complaint statistics.</li>
-          <li><strong>Complaint Categorization and Prioritization:</strong> Organize complaints into categories such as roads, sanitation, drainage, water supply, and electricity, with priority levels based on urgency.</li>
-          <li><strong>Location-Based Issue Visualization:</strong> Display reported civic issues on an interactive map or location-based interface to identify areas experiencing multiple problems.</li>
-          <li><strong>Complaint Updates and Notifications:</strong> Notify citizens whenever their complaint status changes or important updates become available.</li>
-          <li><strong>Feedback and Resolution Verification:</strong> Allow citizens to provide feedback after resolution and report issues again if the problem has not been satisfactorily addressed.</li>
+          <li><strong>Citizen Registration and Login:</strong> Allow users to securely register, log in, and access their complaint history.</li>
+
+          <li><strong>Civic Issue Reporting:</strong> Enable users to submit complaints with descriptions, photographs, issue categories, and location details.</li>
+
+          <li><strong>Complaint Tracking:</strong> Generate a unique complaint ID and track statuses such as Submitted, Under Review, In Progress, Resolved, and Rejected.</li>
+
+          <li><strong>Admin Dashboard:</strong> Provide a centralized interface to manage complaints, update statuses, and monitor statistics.</li>
+
+          <li><strong>Categorization and Prioritization:</strong> Classify complaints into categories such as roads, sanitation, drainage, water, and electricity based on urgency.</li>
+
+          <li><strong>Location-Based Issue Visualization:</strong> Display reported issues on an interactive map to identify problem-prone areas.</li>
+
+          <li><strong>Updates and Notifications:</strong> Notify citizens about complaint status changes and important updates.</li>
+
+          <li><strong>Feedback and Resolution Verification:</strong> Allow citizens to rate resolutions and reopen or report issues if they remain unresolved.</li>
         </ol>
       </div>
 
@@ -1944,13 +1998,21 @@
         <h4 class="modal-heading-label">3. Brownie Point Features</h4>
         <p class="modal-section-intro">Participants can earn additional recognition by incorporating innovative capabilities such as:</p>
         <ol class="modal-numbered-list brownie-list">
+
           <li><strong>AI-Based Complaint Classification:</strong> Automatically identify complaint categories using descriptions or uploaded images.</li>
-          <li><strong>Duplicate Complaint Detection:</strong> Identify potentially duplicate complaints using their descriptions, images, and reported locations.</li>
+
+          <li><strong>Duplicate Complaint Detection:</strong> Identify potentially duplicate complaints using their descriptions, images and reported locations.</li>
+
           <li><strong>Intelligent Priority Recommendation:</strong> Analyse complaint severity, category, and location to recommend appropriate priority levels.</li>
+
           <li><strong>Heatmap-Based Civic Issue Analysis:</strong> Generate visual heatmaps to identify areas experiencing frequent civic problems.</li>
+
           <li><strong>Multilingual Support:</strong> Provide multiple regional language options to make civic reporting accessible to a wider population.</li>
+
           <li><strong>Smart Complaint Summarization:</strong> Generate concise summaries of lengthy complaints to help administrators understand reported issues quickly.</li>
+
           <li><strong>Escalation and Deadline Tracking:</strong> Automatically flag complaints that remain unresolved beyond their configured resolution deadlines.</li>
+
           <li><strong>Community Engagement:</strong> Allow citizens to support or upvote existing complaints to highlight issues affecting multiple residents.</li>
         </ol>
       </div>
@@ -2000,60 +2062,72 @@
               data-title="Development of an Integrated Green Building Model for Sustainable, Energy-Efficient and Resource-Conserving Infrastructure" 
               data-reg-link="https://forms.gle/4SUvZV3XW7ZuRMXdA">
       
-      <!-- 1. Problem Description -->
-      <div class="modal-field-group">
-        <h4 class="modal-heading-label centered-heading">1. Problem Description</h4>
-        <div class="modal-desc-paragraphs centered-text-block">
-          <p>Rapid urbanisation, population growth and increasing infrastructure development have significantly increased the demand for residential, commercial and institutional buildings. However, conventional construction practices and building operations often involve excessive consumption of electricity, water and natural resources, along with significant carbon emissions and waste generation.</p>
-          <p>Buildings require substantial energy for lighting, ventilation, air conditioning, heating, water pumping and other daily operations. Conventional building designs often depend heavily on artificial lighting and mechanical ventilation, increasing electricity consumption and operational expenses. Similarly, inefficient water management practices, limited rainwater harvesting facilities and inadequate wastewater recycling contribute to freshwater wastage.</p>
-          <p>The selection and use of conventional construction materials also create environmental challenges. Materials such as cement, steel and other resource-intensive products contribute to carbon emissions, energy consumption and depletion of natural resources during their production and transportation. Furthermore, inadequate construction waste management and limited integration of green spaces negatively affect the environmental performance of buildings.</p>
-          <p>Although sustainable construction practices and green building technologies are available, their effective integration into building design and operation remains a challenge. Green building concepts such as solar energy generation, rainwater harvesting, wastewater treatment, natural ventilation, energy-efficient lighting, sustainable construction materials, green roofs and waste recycling are not always incorporated together into conventional building projects.</p>
+      <!-- -------------------------------------------------------------
+     1. Problem Description – boxed, left‑aligned, responsive
+     ------------------------------------------------------------- -->
+<div class="modal-field-group">
+  <h4 class="modal-heading-label">1. Problem Description</h4>
+  <!-- NEW WRAPPER -->
+  <div class="problem-desc-box">
+    <!-- keep your original paragraphs exactly as they were -->
 
-          <p>Some of the major challenges associated with conventional buildings include: 
+          <p>Rapid urbanisation and infrastructure development have increased the demand for buildings, but conventional construction and building operations result in excessive consumption of electricity, water, and natural resources, along with increased carbon emissions and waste generation.</p>
 
-         <li><strong>Excessive Energy Consumption: </strong> High dependence on artificial lighting, air conditioning and conventional electricity sources increases energy demand and operational costs.  </li>
+          <p>Traditional buildings heavily depend on artificial lighting, air conditioning, and conventional energy sources. Inefficient water management, unsustainable construction materials, poor ventilation, inadequate waste management, and limited green spaces further contribute to environmental degradation.</p>
 
-          <li><strong>Inefficient Water Utilisation:</strong> Limited rainwater harvesting, water recycling and efficient plumbing systems result in unnecessary freshwater consumption.  </li>
+          
 
-          <li><strong>Environmental Impact of Construction Materials:</strong> Conventional material production and transportation contribute to greenhouse gas emissions, resource depletion and environmental degradation.  </li>
+          <p>Major challenges include:
 
-          <li><strong>Poor Building Orientation and Ventilation:</strong> Improper planning of building orientation, window placement and ventilation increases indoor temperatures and dependence on mechanical cooling.  </li>
+        <li><strong>Excessive Energy Consumption: </strong> High dependence on artificial lighting, air conditioning, and conventional electricity.  </li>
 
-          <li><strong>Inadequate Waste Management: </strong> Improper segregation, recycling and disposal of construction and household waste create environmental and sanitation problems. </li>
+          <li><strong>Inefficient Water Utilisation:</strong> Lack of rainwater harvesting, water recycling, and efficient plumbing. </li>
 
-          <li><strong>Urban Heat Island Effect: </strong> Excessive concrete surfaces, limited vegetation and heat-absorbing rooftops contribute to increased surrounding temperatures.  </li>
+          <li><strong>Unsustainable Construction Materials:</strong> Conventional materials contribute to carbon emissions and resource depletion. </li>
 
-          <li><strong>Lack of Integrated Monitoring: </strong> Building owners often lack a comprehensive understanding of their energy consumption, water usage, waste generation and environmental performance.  </li>
+          <li><strong>Poor Building Orientation and Ventilation:</strong> Improper orientation and ventilation increase indoor temperatures and cooling requirements. </li>
 
-          <li><strong>High Initial Implementation Costs:</strong> Sustainable technologies and green construction materials may require additional investment, making their adoption difficult without proper cost-benefit evaluation.  </li>
+          <li><strong>Inadequate Waste Management: </strong> Poor waste segregation, recycling, and disposal. </li>
 
-          <li><strong>Limited Sustainability Awareness: </strong> Many building users and developers lack awareness of the long-term environmental and economic benefits of green building practices. </li>
+          <li><strong>Urban Heat Island Effect: </strong> Excessive concrete surfaces and limited vegetation increase surrounding temperatures.  </li>
+
+          <li><strong>Lack of Integrated Monitoring: </strong> Limited monitoring of energy, water, waste, and environmental performance.  </li>
+
+          <li><strong>High Initial Implementation Costs:</strong>Sustainable technologies may require additional investment. </li>
+
+          <li><strong>Limited Sustainability Awareness: </strong> Lack of awareness about the long-term benefits of green buildings. </li>
 
         </p>
         
       </p>
-          <p>According to the United Nations Environment Programme (UNEP), the buildings and construction sector accounts for approximately 37% of global energy- and process-related carbon dioxide emissions. This highlights the importance of adopting sustainable construction practices and improving the environmental performance of buildings.</p>
-          <p>The objective of this problem statement is to encourage participants to develop an innovative green building concept that integrates sustainable construction practices, efficient resource utilisation and environmentally responsible building technologies.</p>
-          <p>Participants are encouraged to explore practical and innovative approaches through a physical working prototype, digital building model, simulation-based system, smart monitoring platform or an integrated solution.</p>
-          <p>The proposed model should be adaptable to different building types and climatic conditions, with particular consideration given to the challenges of urban development and sustainable infrastructure in India.</p>
+          <p>According to UNEP, the buildings and construction sector accounts for approximately 37% of global energy- and process-related CO₂ emissions, highlighting the need for sustainable construction practices.</p>
+          <p>The objective is to encourage participants to develop an innovative green building concept that integrates sustainable construction, efficient resource utilisation, and environmentally friendly technologies.</p>
+          <p>Participants can develop a physical working prototype, digital building model, simulation, smart monitoring platform, or integrated solution. The proposed solution should be adaptable to different building types and climatic conditions, particularly considering India's urban development and sustainability challenges.</p>
+          
         </div>
       </div>
 
       <!-- 2. Desired Solution Features -->
       <div class="modal-field-group">
         <h4 class="modal-heading-label">2. Desired Solution Features</h4>
-        <p class="modal-section-intro">The proposed solution should aim to incorporate the following essential features:</p>
+        <p class="modal-section-intro">The proposed green building solution should incorporate the following key features:</p>
         <ol class="modal-numbered-list">
-          <li><strong>Energy-Efficient Building Design:</strong> Optimise building orientation for natural sunlight and wind, with cross-ventilation and reduced reliance on artificial cooling.</li>
-          <li><strong>Renewable Energy Integration:</strong> Incorporate rooftop solar panels or other renewable energy sources for on-site clean electricity generation.</li>
-          <li><strong>Rainwater Harvesting System:</strong> Rooftop rainwater collection, storage, filtration, and distribution for non-potable applications.</li>
-          <li><strong>Wastewater Management and Recycling:</strong> Greywater collection, treatment, and recycling for flushing, gardening, and secondary needs.</li>
-          <li><strong>Sustainable Construction Materials:</strong> Utilise recycled, locally sourced, low-embodied-carbon, and eco-friendly construction materials.</li>
-          <li><strong>Green Roofs and Vertical Landscaping:</strong> Rooftop vegetation and vertical gardens to mitigate urban heat islands and improve building aesthetics.</li>
-          <li><strong>Solid Waste Management:</strong> Structured segregation for biodegradable and recyclable waste, alongside composting arrangements.</li>
-          <li><strong>Indoor Environmental Quality:</strong> Maintain daylight availability, natural ventilation, healthy air circulation, and thermal comfort.</li>
-          <li><strong>Resource Consumption Monitoring:</strong> Real-time tracking and display of electricity, water usage, and renewable energy generation.</li>
-          <li><strong>Overall Sustainability Assessment:</strong> Comprehensive rating evaluation based on energy efficiency, conservation, and lifecycle performance.</li>
+
+          <li><strong>Energy-Efficient Building Design:</strong> Optimise building orientation, natural lighting, and cross-ventilation to reduce energy consumption.</li>
+          <li><strong>Renewable Energy:</strong> Integrate rooftop solar panels or other renewable energy sources.</li>
+          <li><strong>Rainwater Harvesting:</strong> Collect, filter, store, and reuse rainwater for non-drinking purposes.</li>
+          <li><strong>Wastewater Recycling:</strong> Treat and reuse greywater for flushing, gardening, and other secondary applications.</li>
+          <li><strong>Sustainable Materials:</strong> Use recycled, locally sourced, and eco-friendly construction materials.</li>
+
+          <li><strong>Green Roofs Landscaping:</strong> Incorporate rooftop vegetation and vertical gardens to reduce surrounding temperatures.</li>
+
+          <li><strong>Solid Waste Management:</strong> Implement waste segregation, recycling, and composting..</li>
+
+          <li><strong>Indoor Environmental Quality:</strong> Ensure natural lighting, proper ventilation, healthy air circulation, and thermal comfort.</li>
+
+          <li><strong>Resource Monitoring:</strong> Track electricity consumption, water usage, and renewable energy generation in real time.</li>
+          
+          <li><strong>Sustainability Assessment:</strong>Evaluate overall building performance based on energy efficiency, resource conservation, and lifecycle sustainability.</li>
         </ol>
       </div>
 
@@ -2118,16 +2192,25 @@
               data-title="SafeSignal: A Smart Community-Based Personal Safety and Threat Alert Network" 
               data-reg-link="https://forms.gle/4SUvZV3XW7ZuRMXdA">
       
-      <!-- 1. Problem Description -->
-      <div class="modal-field-group">
-        <h4 class="modal-heading-label centered-heading">1. Problem Description</h4>
-        <div class="modal-desc-paragraphs centered-text-block">
-          <p>Personal safety and security remain major concerns in public spaces, during travel, and in unfamiliar environments. Individuals may encounter situations such as harassment, suspicious activity, unsafe routes, theft, isolated locations, or emergencies where timely information and assistance can make a significant difference.</p>
-          <p>Today, people often depend on emergency helplines, personal contacts, location-sharing applications, social media groups, and local authorities to respond to safety concerns. However, these methods are frequently disconnected. Emergency contacts may not receive timely updates, nearby people may remain unaware of incidents, and individuals may lack reliable information about potentially unsafe areas.</p>
-          <p>Existing approaches also face challenges such as delayed reporting, unverified alerts, limited local awareness, difficulty communicating during emergencies, and a lack of accessible safety information. False reports and misuse of location data can create additional risks.</p>
-          <p>There is a need for a mobile-based safety network that helps individuals access relevant safety information, communicate emergencies, and receive timely alerts while maintaining privacy and preventing misuse.</p>
-          <p>The challenge is to develop a reliable, accessible, and community-oriented platform that improves personal safety awareness and emergency communication without encouraging vigilantism or replacing official emergency services.</p>
-          <p>Participants are expected to explore how mobile technology can make safety information more accessible, improve emergency coordination, and support informed decisions in potentially risky situations.</p>
+      <!-- -------------------------------------------------------------
+     1. Problem Description – boxed, left‑aligned, responsive
+     ------------------------------------------------------------- -->
+<div class="modal-field-group">
+  <h4 class="modal-heading-label">1. Problem Description</h4>
+  <!-- NEW WRAPPER -->
+  <div class="problem-desc-box">
+    <!-- keep your original paragraphs exactly as they were -->
+
+          <p>Personal safety and security are major concerns in public spaces, during travel, and in unfamiliar environments. Individuals may face situations such as harassment, suspicious activities, unsafe routes, theft, and emergencies requiring timely information and assistance.</p>
+
+          <p>Existing safety methods, including emergency helplines, personal contacts, location-sharing applications, and local authorities, often operate independently. This can result in delayed responses, unverified alerts, limited local awareness, and difficulties communicating during emergencies.</p>
+
+          <p>There is a need for a reliable, accessible, and privacy-focused mobile safety network that enables individuals to access safety information, report emergencies, receive real-time alerts, and coordinate assistance.</p>
+
+          <p>Participants are challenged to develop a community-oriented platform that improves personal safety awareness, enables effective emergency communication, and helps users make informed decisions in potentially risky situations.
+</p>
+          <p>The solution should prioritize reliability, accessibility, privacy, prevention of misuse, and coordination with official emergency services without encouraging vigilantism.</p>
+          
         </div>
       </div>
 
@@ -2136,32 +2219,49 @@
         <h4 class="modal-heading-label">2. Desired Solution Features</h4>
         <p class="modal-section-intro">The proposed solution should ideally incorporate the following capabilities:</p>
         <ol class="modal-numbered-list">
-          <li><strong>Emergency SOS Activation:</strong> Allow users to trigger an emergency alert and immediately notify selected trusted contacts.</li>
-          <li><strong>Live Location Sharing:</strong> Enable temporary real-time location sharing with trusted contacts during journeys or emergencies.</li>
-          <li><strong>Nearby Safety Alerts:</strong> Display relevant localized safety notifications and reported incidents in the surrounding area.</li>
-          <li><strong>Community Incident Reporting:</strong> Allow users to report concerns such as unsafe routes, harassment, or infrastructure failure.</li>
-          <li><strong>Incident Verification:</strong> Provide verification mechanisms to distinguish validated alerts from unconfirmed reports.</li>
-          <li><strong>Safe Route Awareness:</strong> Help users identify travel routes with lower recorded incident frequencies and verified safe corridors.</li>
-          <li><strong>Emergency Contact Management:</strong> Allow users to easily configure, test, and manage emergency circle contacts.</li>
-          <li><strong>Safety Check-ins:</strong> Enable periodic automated check-in pings during late-night journeys or remote travel.</li>
-          <li><strong>Privacy and Data Controls:</strong> Give users granular authority over their location visibility, anonymity, and data sharing.</li>
-          <li><strong>Incident Status Updates:</strong> Provide timely updates on reported situations to inform the community when areas are clear.</li>
+          <li><strong>Emergency SOS:</strong>Allow users to trigger emergency alerts and notify trusted contacts immediately.</li>
+
+          <li><strong>Live Location Sharing:</strong> Share real-time location with trusted contacts during journeys or emergencies.</li>
+
+          <li><strong>Nearby Safety Alerts:</strong> Display localized safety notifications and reported incidents.</li>
+
+          <li><strong>Community Reporting:</strong> Enable users to report harassment, unsafe routes, and infrastructure-related concerns.</li>
+
+          <li><strong>Incident Verification:</strong>Verify reported incidents to distinguish confirmed alerts from unverified reports.</li>
+
+          <li><strong>Safe Route Awareness:</strong> Suggest routes based on recorded incidents and verified safe corridors.</li>
+
+          <li><strong>Emergency Contact Management:</strong> Allow users to configure and manage trusted emergency contacts.</li>
+
+          <li><strong>Safety Check-ins:</strong> Provide automated periodic check-ins during late-night or remote journeys.</li>
+
+          <li><strong>Privacy and Data Controls:</strong>  Give users control over location sharing, anonymity, and personal data.</li>
+
+          <li><strong>Incident Status Updates:</strong>Provide timely updates when reported situations change or areas are declared clear.</li>
         </ol>
       </div>
 
       <!-- 3. Brownie Point Features -->
       <div class="modal-field-group">
         <h4 class="modal-heading-label">3. Brownie Point Features</h4>
-        <p class="modal-section-intro">Participants can earn additional recognition by incorporating innovative features such as:</p>
+        <p class="modal-section-intro">Participants incorporating advanced technologies may receive additional recognition for implementing:</p>
         <ol class="modal-numbered-list brownie-list">
-          <li><strong>AI-Assisted Risk Pattern Detection:</strong> Identify historical incident patterns to highlight hotspots requiring vigilance.</li>
-          <li><strong>Intelligent Alert Prioritization:</strong> Dynamically rank alerts based on user proximity, incident severity, and verification confidence.</li>
-          <li><strong>Unusual Activity Pattern Recognition:</strong> Anomaly detection in reports without making unsubstantiated accusations.</li>
-          <li><strong>Offline Emergency Support:</strong> Access to emergency contacts, SMS beacon triggers, and pre-cached safety guidelines without internet.</li>
-          <li><strong>Multilingual Voice-Based SOS:</strong> Voice-triggered activation and emergency commands in multiple Indian languages.</li>
-          <li><strong>Trusted Community Network:</strong> Verified safety updates contributed by campus security, NGOs, or local authorities.</li>
-          <li><strong>Smart Journey Monitoring:</strong> Detect route deviations or missed check-ins with automated escalation to contacts.</li>
-          <li><strong>Privacy-Preserving Safety Analytics:</strong> Heatmaps and area safety scores generated via zero-knowledge, aggregated data models.</li>
+
+          <li><strong>AI-Based Risk Detection:</strong> Analyse historical incidents to identify potentially unsafe areas and risk patterns.</li>
+
+          <li><strong>Intelligent Alert Prioritization:</strong> Rank alerts based on user location, incident severity, and verification status.</li>
+
+          <li><strong>Unusual Activity Detection:</strong> Identify abnormal reporting patterns without making unsupported accusations.</li>
+
+          <li><strong>Offline Emergency Support:</strong> Provide emergency contacts, SMS-based SOS, and saved safety guidelines without internet access.</li>
+
+          <li><strong>Multilingual Voice-Based SOS:</strong> Enable voice-activated emergency alerts in multiple Indian languages.</li>
+
+          <li><strong>Trusted Community Network:</strong> Integrate verified safety updates from campus security, NGOs, and local authorities.</li>
+
+          <li><strong>Smart Journey Monitoring:</strong>Detect route deviations and missed check-ins, triggering automatic emergency notifications.</li>
+
+          <li><strong>Privacy-Preserving Analytics:</strong> Generate safety heatmaps and area safety scores using aggregated, privacy-protected data.</li>
         </ol>
       </div>
 
